@@ -1,0 +1,137 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cart</title>
+
+  <style>
+
+    body{
+      margin:0;
+      background:#0f0f0f;
+      color:white;
+      font-family:Arial;
+      padding:30px;
+    }
+
+    .container{
+      max-width:900px;
+      margin:auto;
+    }
+
+    .cart-item{
+      background:#1b1b1b;
+      padding:20px;
+      border-radius:20px;
+      margin-bottom:20px;
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    button{
+      border:none;
+      padding:12px 18px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:bold;
+    }
+
+    .remove-btn{
+      background:red;
+      color:white;
+    }
+
+    .checkout-btn{
+      width:100%;
+      background:gold;
+      color:black;
+      margin-top:20px;
+      font-size:18px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>🛒 Your Cart</h1>
+
+  <div id="cartItems"></div>
+
+  <h2>Total: Rs <span id="total">0</span></h2>
+
+  <button class="checkout-btn" onclick="goCheckout()">
+    Proceed To Checkout
+  </button>
+
+</div>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+const cartItems = document.getElementById("cartItems");
+
+let total = 0;
+
+function loadCart(){
+
+  cartItems.innerHTML = "";
+
+  total = 0;
+
+  cart.forEach((item,index)=>{
+
+    total += item.price;
+
+    cartItems.innerHTML += `
+
+      <div class="cart-item">
+
+        <div>
+          <h2>${item.name}</h2>
+          <p>Rs ${item.price}</p>
+        </div>
+
+        <button class="remove-btn"
+          onclick="removeItem(${index})">
+          Remove
+        </button>
+
+      </div>
+
+    `;
+
+  });
+
+  document.getElementById("total").innerText = total;
+
+}
+
+function removeItem(index){
+
+  cart.splice(index,1);
+
+  localStorage.setItem("cart",JSON.stringify(cart));
+
+  loadCart();
+
+}
+
+function goCheckout(){
+
+  window.location.href = "checkout.html";
+
+}
+
+loadCart();
+
+</script>
+
+</body>
+</html>
+```

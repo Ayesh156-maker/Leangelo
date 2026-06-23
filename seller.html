@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Become a Seller - LeanGelo</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: white;
+
+      /* 🔥 Background */
+      background:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)),
+        url('https://images.unsplash.com/photo-1607746882042-944635dfe10e');
+
+      background-size: cover;
+      background-position: center;
+      height: 100vh;
+    }
+
+    .seller-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      padding: 50px;
+    }
+
+    /* LEFT TEXT */
+    .seller-text {
+      max-width: 500px;
+    }
+
+    .seller-text h1 {
+      font-size: 50px;
+      background: linear-gradient(135deg, #73ff00, #ff00d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .seller-text p {
+      font-size: 18px;
+      margin: 20px 0;
+      color: #ccc;
+    }
+
+    /* BUTTON */
+    .seller-btn {
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+
+      background: linear-gradient(135deg, #73ff00, #ff00d4);
+      color: black;
+      font-weight: bold;
+
+      transition: 0.3s;
+    }
+
+    .seller-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255,0,212,0.6);
+    }
+
+    /* RIGHT IMAGE */
+    .seller-image img {
+      width: 400px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    }
+
+    /* MOBILE */
+    @media(max-width: 768px) {
+      .seller-container {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .seller-image img {
+        width: 250px;
+        margin-top: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="seller-container">
+
+  <!-- LEFT -->
+  <div class="seller-text">
+    <h1>Become a Seller 🚀</h1>
+    <p>
+      Start selling your art with LeanGelo and reach thousands of customers.
+      Build your brand, grow your income, and showcase your creativity.
+    </p>
+
+    <button class="seller-btn" onclick="goApply()">
+      Become a Seller
+    </button>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="seller-image">
+    <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d">
+  </div>
+
+</div>
+
+<script>
+  function goApply() {
+    // 🔥 next step page (form)
+    window.location.href = "seller-form.html";
+  }
+</script>
+
+</body>
+</html>

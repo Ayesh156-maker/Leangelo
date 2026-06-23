@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeanGelo - Live Chat</title>
+
+  <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+
+<div class="chat-container">
+
+  <!-- HEADER -->
+  <div class="chat-header">
+
+    <!-- SELLER -->
+    <div class="seller-profile">
+      <img id="chatSellerPhoto" src="https://placehold.co/100" alt="Seller">
+      <div>
+        <h3 id="chatSellerName">Seller</h3>
+        <small>Seller</small>
+      </div>
+    </div>
+
+    <!-- BUYER -->
+    <div class="buyer-profile">
+      <img id="chatBuyerPhoto" src="https://placehold.co/100" alt="Buyer">
+      <div>
+        <h3 id="chatBuyerName">You</h3>
+        <small>Buyer</small>
+      </div>
+    </div>
+
+    <button class="back-btn" onclick="window.history.back()">
+      ← Back
+    </button>
+
+  </div>
+
+  <!-- DELIVERY PANEL -->
+  <div id="deliveryPanel" class="delivery-panel">
+
+    <div id="deliveryStatus" class="delivery-status">
+      🟡 Project In Progress
+    </div>
+
+    <div class="delivery-actions">
+
+   
+
+      <!-- Buyer Only -->
+      <button
+        id="approveBtn"
+        class="approve-btn"
+        style="display:none;"
+      >
+        ✅ Approve Delivery
+      </button>
+
+    </div>
+
+    <div id="deliveryFileBox" class="delivery-file-box"></div>
+
+  </div>
+
+  <!-- MESSAGES -->
+  <div id="messages" class="messages"></div>
+
+  <!-- TYPING -->
+  <div id="typingIndicator" class="typing-indicator"></div>
+
+  <!-- PREVIEW BOX -->
+  <div id="previewBox"></div>
+
+  <!-- INPUT AREA -->
+  <div class="input-container">
+
+    <!-- Hidden File Input -->
+    <input
+      type="file"
+      id="fileInput"
+      hidden
+    >
+
+    <!-- Upload Button -->
+    <button id="fileBtn" class="file-btn">
+      📎
+    </button>
+
+    <!-- Message Input -->
+    <input
+      type="text"
+      id="msgInput"
+      placeholder="Type a message..."
+      autocomplete="off"
+    >
+
+    <!-- Send Button -->
+    <button id="sendBtn">
+      Send
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  document.getElementById("chatSellerName").innerText =
+    localStorage.getItem("activeChatSellerName") || "Seller";
+
+  document.getElementById("chatSellerPhoto").src =
+    localStorage.getItem("activeChatSellerPhoto") ||
+    "https://placehold.co/100";
+
+});
+</script>
+
+<script type="module" src="chat.js"></script>
+
+</body>
+</html>

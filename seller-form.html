@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Seller Application - LeanGelo</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: white;
+
+      background:
+        linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.95)),
+        url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d');
+
+      background-size: cover;
+      background-position: center;
+      min-height: 100vh;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .form-container {
+      
+      padding: 25px;
+      border-radius: 18px;
+
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(14px);
+
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 10px 40px rgba(255, 255, 255, 0.6);
+    }
+
+    .form-container h1 {
+      text-align: center;
+      font-size: 32px;
+      background: linear-gradient(135deg, #73ff00, #ff00d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+
+   input,
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 14px 16px;
+  margin-bottom: 14px;
+
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.12);
+
+  background: rgba(255,255,255,0.06);
+
+  color: white;
+  font-size: 15px;
+
+  outline: none;
+
+  transition: 0.3s ease;
+}
+
+/* PLACEHOLDER */
+input::placeholder,
+textarea::placeholder {
+  color: rgba(255,255,255,0.55);
+}
+input[type="file"] {
+
+  width: 100%;
+
+  padding: 12px;
+
+  margin-bottom: 14px;
+
+  border-radius: 14px;
+
+  border: 1px solid rgba(255,255,255,0.12);
+
+  background: rgba(255,255,255,0.06);
+
+  color: rgba(255,255,255,0.7);
+
+  box-sizing: border-box;
+
+  cursor: pointer;
+}
+#name {
+  color: white;
+}
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: white;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+#name::placeholder {
+  color: rgba(255,255,255,0.55);
+}
+
+input[type="file"]::file-selector-button {
+
+  background: linear-gradient(135deg,#73ff00,#ff00d4);
+
+  border: none;
+
+  padding: 10px 14px;
+
+  border-radius: 10px;
+
+  color: black;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  margin-right: 12px;
+}
+/* FOCUS EFFECT */
+input:focus,
+textarea:focus {
+
+  border-color: #73ff00;
+
+  background: rgba(255,255,255,0.09);
+
+  box-shadow:
+    0 0 12px rgba(115,255,0,0.25),
+    0 0 22px rgba(255,0,212,0.12);
+
+  transform: translateY(-2px);
+}
+
+/* TEXTAREA */
+textarea {
+  resize: none;
+  min-height: 100px;
+}
+
+   .btn {
+
+  width: 100%;
+
+  padding: 14px;
+
+  border: none;
+  border-radius: 14px;
+
+  font-size: 16px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  background: linear-gradient(
+    135deg,
+    #73ff00,
+    #ff00d4
+  );
+
+  color: black;
+
+  transition: 0.3s;
+}
+
+.btn:hover {
+
+  transform: translateY(-3px) scale(1.02);
+
+  box-shadow:
+    0 0 20px rgba(115,255,0,0.35),
+    0 0 30px rgba(255,0,212,0.35);
+}
+
+    .note {
+      font-size: 12px;
+      text-align: center;
+      color: #aaa;
+      margin-top: 10px;
+    }
+    /* LOADING SCREEN */
+
+/* LOADING SCREEN */
+.form-container {
+
+
+  max-width: 92%;
+
+  padding: 30px;
+
+  border-radius: 24px;
+
+  background: rgba(255,255,255,0.06);
+
+  backdrop-filter: blur(16px);
+
+  border: 1px solid rgba(255,255,255,0.1);
+
+  box-shadow:
+    0 10px 40px rgba(0,0,0,0.5),
+    0 0 30px rgba(255,255,255,0.08);
+}
+#loadingScreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0,0,0,0.9);
+
+  display: none;
+
+  justify-content: center;
+  align-items: center;
+
+  z-index: 9999;
+
+  backdrop-filter: blur(8px);
+}
+
+/* CENTER EVERYTHING PERFECTLY */
+.loaderBox {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+}
+
+.loaderBox h2 {
+  margin-top: 20px;
+
+  background: linear-gradient(135deg,#73ff00,#ff00d4);
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  font-size: 28px;
+}
+textarea {
+  min-height: 80px;
+}
+
+.loaderBox p {
+  color: #aaa;
+  margin-top: 8px;
+}
+
+/* PERCENTAGE TEXT */
+#uploadPercent {
+  font-size: 22px;
+  font-weight: bold;
+  margin-top: 15px;
+
+  color: #73ff00;
+
+  text-shadow:
+    0 0 10px #73ff00,
+    0 0 20px #73ff00;
+}
+
+.neonSpinner {
+
+  width: 90px;
+  height: 90px;
+
+  border-radius: 50%;
+
+  border: 5px solid transparent;
+
+  border-top: 5px solid #73ff00;
+  border-right: 5px solid #ff00d4;
+
+  animation: spin 1s linear infinite;
+
+  box-shadow:
+    0 0 15px #73ff00,
+    0 0 25px #ff00d4;
+}
+
+@keyframes spin {
+
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+  </style>
+</head>
+
+<body>
+<div class="form-container">
+
+  <h1>Become a Seller 🚀</h1>
+
+  <input
+  type="text"
+  id="name"
+  placeholder="Full Name"
+  required
+  style="
+    font-size:15px;
+    font-family:Arial,sans-serif;
+    font-weight:normal;
+    height:52px;
+    line-height:1.2;
+  "
+> 
+
+  <input type="text" id="phone" placeholder="Phone Number" required>
+
+  <input type="text" id="brand" placeholder="prodct Name">
+
+  <input type="text" id="location" placeholder="Location">
+
+  
+
+  <label>Product Image</label>
+
+<input type="file" id="productImage" accept="image/*">
+<div id="digitalFileContainer" style="display:none;">
+
+  <label>Digital Art File</label>
+
+  <input type="file" id="digitalFile">
+
+</div>
+
+  <input type="text" id="price" placeholder="price">
+
+  <input type="text" id="tags" placeholder="tags">
+  <input type="email" id="email" placeholder="Business Email">
+
+<input type="text" id="whatsapp" placeholder="WhatsApp Number">
+
+<input type="text" id="facebook" placeholder="Facebook Page Link">
+
+<input type="text" id="instagram" placeholder="Instagram Username">
+
+<input type="text" id="website" placeholder="Website (Optional)">
+
+<select id="category" required>
+
+  <option value="">Category </option>
+  <option value="wall-art">Wall Art</option>
+  <option value="digital-art">Digital Art</option>
+  <option value="poster">Poster</option>
+  <option value="logo-design">Logo Design</option>
+  <option value="custom">Custom Order</option>
+
+</select>
+
+
+
+<textarea id="description" placeholder="Short Product Description"></textarea>
+  
+
+
+<button class="btn" id="submitBtn">
+  Submit Application
+</button>
+
+  <p class="note">
+    Your application will be reviewed by LeanGelo team ⚡
+  </p>
+<!-- LOADING OVERLAY -->
+<!-- LOADING OVERLAY -->
+<div id="loadingScreen">
+
+  <div class="loaderBox">
+
+    <div class="neonSpinner"></div>
+
+    <h2>Uploading Product...</h2>
+
+    <p>Please wait 🚀</p>
+
+    <!-- PERCENTAGE -->
+    <div id="uploadPercent">0%</div>
+
+  </div>
+
+</div>
+</div>
+</div>
+
+<script type="module">
+  import { getAuth } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
+
+
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+  import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBASJQed83D5iCtGOYES8LfqAv5M0iwUaM",
+    authDomain: "mylamborghini.firebaseapp.com",
+    projectId: "mylamborghini"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const auth = getAuth(app);
+const categorySelect = document.getElementById("category");
+
+categorySelect.addEventListener("change", () => {
+
+  if (categorySelect.value === "digital-art") {
+
+    digitalContainer.style.display = "block";
+
+  } else {
+
+    digitalContainer.style.display = "none";
+
+  }
+
+});
+
+let lastUpload = 0;
+function uploadImage(file, onProgress) {
+  return new Promise((resolve, reject) => {
+
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("upload_preset", "lean_upload");
+
+    const xhr = new XMLHttpRequest();
+
+    xhr.open(
+      "POST",
+      "https://api.cloudinary.com/v1_1/dxpizcvi5/image/upload"
+    );
+
+    // 🔥 progress tracking
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable) {
+        const percent = Math.round((e.loaded / e.total) * 100);
+        onProgress(percent);
+      }
+    };
+
+    xhr.onload = () => {
+      resolve(JSON.parse(xhr.responseText));
+    };
+
+    xhr.onerror = () => {
+      reject("Upload failed");
+    };
+
+    xhr.send(formData);
+  });
+}
+
+async function submitSeller() {
+
+  const productFile = document.getElementById("productImage").files[0];
+  const digitalFile = document.getElementById("digitalFile").files[0];
+
+let digitalRes = null;
+  
+
+  if (!auth.currentUser) {
+    alert("Please login first");
+    return;
+  }
+
+  document.getElementById("loadingScreen").style.display = "flex";
+
+  try {
+
+    // 🔥 product upload progress
+const productRes = await uploadImage(productFile, (p) => {
+  document.getElementById("uploadPercent").innerText =
+    "Product: " + p + "%";
+});
+if (
+  document.getElementById("category").value === "digital-art" &&
+  digitalFile
+) {
+
+  digitalRes = await uploadImage(digitalFile, (p) => {
+
+    document.getElementById("uploadPercent").innerText =
+      "Digital File: " + p + "%";
+
+  });
+
+}
+
+if (!productRes.secure_url) {
+  throw new Error("Product upload failed");
+}
+
+
+    // 🔥 profile upload progress (overwrite same bar)
+   
+
+    await addDoc(collection(db, "products"), {
+       name: document.getElementById("name").value,
+  email: auth.currentUser.email.toLowerCase(),
+  phone: document.getElementById("phone").value,
+  brand: document.getElementById("brand").value,
+  location: document.getElementById("location").value,
+   sellerId: auth.currentUser.uid,
+
+  price: Number(document.getElementById("price").value),
+  tags: document.getElementById("tags").value,
+  downloadUrl: digitalRes
+  ? digitalRes.secure_url
+  : "",
+
+  image: productRes.secure_url,
+
+  orders: 0,
+  views: 0,
+  earnings: 0,
+  createdAt: new Date(),
+
+  email2: document.getElementById("email").value,
+
+  // 🔥 SOCIAL LINKS FIXED
+  whatsapp: `https://wa.me/${document.getElementById("whatsapp").value}`,
+  facebook: document.getElementById("facebook").value,
+  instagram: `https://instagram.com/${document.getElementById("instagram").value}`,
+  website: document.getElementById("website").value,
+
+  category: document.getElementById("category").value,
+  description: document.getElementById("description").value
+      
+      
+    });
+    localStorage.setItem("role", "seller");
+
+    document.getElementById("uploadPercent").innerText = "100%";
+    document.getElementById("loadingScreen").style.display = "none";
+
+    alert("Uploaded successfully 🚀");
+    window.location.href = "dashboard.html";
+
+  } catch (err) {
+    console.log(err);
+    document.getElementById("loadingScreen").style.display = "none";
+    alert("Upload failed");
+  }
+}
+document.getElementById("submitBtn").addEventListener("click", submitSeller);
+</script>
+
+</body>
+</html>

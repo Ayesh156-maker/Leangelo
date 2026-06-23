@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Product</title>
+  <link rel="stylesheet" href="products.css">
+  <script type="module" src="product.js"></script>
+</head>
+
+<body>
+
+<div class="product-page">
+
+  <!-- LEFT -->
+  <div class="product-left glass">
+    <img id="productImage" class="product-img">
+  </div>
+
+  <!-- RIGHT -->
+   <!-- CART ICON -->
+<div class="cart-icon" onclick="toggleCart()">
+  🛒 <span id="cartCount">0</span>
+</div>
+  <div class="product-right glass">
+
+    <h1 id="productTitle"></h1>
+
+    <div class="rating">
+      ⭐ 4.3 (2,665 reviews)
+    </div>
+
+    <h2 id="productPrice" class="price"></h2>
+
+    <div class="seller-box">
+  👤 Seller: <span id="sellerNameTop">Loading...</span>
+  <span class="verified">✔ Verified</span>
+</div>
+
+    <p id="productDescription" class="desc"></p>
+
+    <div class="info-row">
+      🚚 Free Shipping | Delivery 6-16 days
+    </div>
+
+    <div class="stock">
+      🟢 In Stock
+    </div>
+    <div class="purchase-box">
+
+  <div class="qty-box">
+    <button onclick="changeQty(-1)">−</button>
+    <input type="number" id="qtyInput" value="1" min="1">
+    <button onclick="changeQty(1)">+</button>
+  </div>
+
+  <div class="action-buttons">
+    <button id="addCartBtn" class="add-cart-btn">
+      🛒 Add To Cart
+    </button>
+
+    <button id="buyNowBtn" class="buy-now-btn">
+      ⚡ Buy Now
+    </button>
+  </div>
+
+</div>
+
+    <!-- REVIEWS -->
+    <div class="reviews-section">
+
+      <div class="reviews-header">
+        <div>
+          <h2 id="reviewCount">0 Reviews</h2>
+          <div id="averageRating" class="avg-rating">0.0 ⭐</div>
+          <small>All reviews are from verified purchases</small>
+        </div>
+      </div>
+
+      <!-- ADD REVIEW -->
+      <div class="add-review">
+
+        <select id="reviewRating">
+          <option value="5">⭐⭐⭐⭐⭐</option>
+          <option value="4">⭐⭐⭐⭐</option>
+          <option value="3">⭐⭐⭐</option>
+          <option value="2">⭐⭐</option>
+          <option value="1">⭐</option>
+        </select>
+
+        <textarea id="reviewComment" placeholder="Write your review..."></textarea>
+
+        <button id="submitReview">Submit Review</button>
+
+      </div>
+
+      <div id="reviewsContainer">
+        Loading reviews...
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+<!-- CART ICON (TOP RIGHT) -->
+<!-- CART PANEL -->
+<div id="cartPopup" class="cart-popup">
+
+  <div class="cart-header">
+    <h3>🛒 Your Cart</h3>
+    <button onclick="toggleCart()">✖</button>
+  </div>
+
+  <div id="cartPopupItems"></div>
+
+  <div class="cart-total">
+    Total: Rs <span id="cartPopupTotal">0</span>
+  </div>
+
+  <button class="checkout-btn"
+onclick="window.location.href='checkout.html'">
+Checkout
+</button>
+
+</div>
+<div class="store-card">
+
+ <img
+  id="sellerLogo"
+  class="store-logo"
+  style="cursor:pointer"
+  onclick="openSellerPage()"
+  src="https://via.placeholder.com/80">
+
+  <div class="store-details">
+  <h3 id="sellerNameCard">Loading Store...</h3>
+  <span class="verified">✔ Verified Seller</span>
+</div>
+  </div>
+
+</div>
+</body>
+</html>

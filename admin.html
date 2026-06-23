@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>LeanGelo Admin</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #0b0b0b;
+      color: white;
+      display: flex;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 240px;
+      height: 100vh;
+      position: fixed;
+      left: 0;
+      top: 0;
+      background: rgba(0,0,0,0.95);
+      border-right: 1px solid rgba(255,255,255,0.08);
+      padding: 25px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 40px;
+      background: linear-gradient(135deg, #73ff00, #ff00d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-btn {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 12px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+
+      background: rgba(255,255,255,0.05);
+      color: white;
+      transition: 0.3s;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .nav-btn:hover {
+      background: linear-gradient(135deg, #73ff00, #ff00d4);
+      color: black;
+      transform: translateX(5px);
+    }
+
+    /* MAIN AREA */
+    .main {
+      margin-left: 240px;
+      width: 100%;
+      padding: 30px;
+    }
+
+    /* HEADER */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .title {
+      font-size: 24px;
+      background: linear-gradient(135deg, #73ff00, #ff00d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    /* CARD */
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 16px;
+      backdrop-filter: blur(10px);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255,0,212,0.4);
+    }
+
+    /* HEADER INSIDE CARD */
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      color: #ffd000;
+      font-weight: bold;
+    }
+
+    /* INFO */
+    .info p {
+      font-size: 13px;
+      margin: 4px 0;
+      opacity: 0.85;
+    }
+
+    /* CART */
+    .cart {
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(0,0,0,0.35);
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 13px;
+    }
+
+    /* EMPTY STATE */
+    .empty {
+      opacity: 0.6;
+      font-style: italic;
+    }
+#adminLoading{
+  position:fixed;
+  inset:0;
+
+  background:rgba(0,0,0,0.92);
+  backdrop-filter:blur(10px);
+
+  display:none;
+  align-items:center;
+  justify-content:center;
+
+  z-index:999999;
+}
+
+.admin-loader-box{
+  width:350px;
+  text-align:center;
+  color:white;
+}
+
+.admin-bar{
+  width:100%;
+  height:18px;
+
+  background:rgba(255,255,255,0.1);
+
+  border-radius:20px;
+  overflow:hidden;
+
+  margin-top:20px;
+}
+
+#adminFill{
+  width:0%;
+  height:100%;
+
+  background:linear-gradient(90deg,#73ff00,#ff00d4);
+
+  transition:0.2s;
+}
+
+#adminPercent{
+  margin-top:15px;
+  font-size:22px;
+  font-weight:bold;
+}
+  </style>
+</head>
+<!-- ADMIN LOADING -->
+<div id="adminLoading">
+
+  <div class="admin-loader-box">
+
+    <h2>Loading Orders...</h2>
+
+    <div class="admin-bar">
+      <div id="adminFill"></div>
+    </div>
+
+    <p id="adminPercent">0%</p>
+
+  </div>
+
+</div>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="logo">LeanGelo Admin</div>
+
+  <button class="nav-btn" onclick="loadOrders()">📦 Orders</button>
+  <button class="nav-btn" onclick="loadProducts()">🛍 Products</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <div class="topbar">
+    <div class="title">Dashboard</div>
+  </div>
+
+  <div id="output"></div>
+
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
+import { deleteDoc, doc } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
+
+window.deleteProduct = async function (id) {
+
+  if (!confirm("Delete this product?")) return;
+
+  await deleteDoc(doc(db, "products", id));
+
+  alert("Product Deleted ✅");
+
+  loadProducts();
+};
+const firebaseConfig = {
+  apiKey: "AIzaSyBASJQed83D5iCtGOYES8LfqAv5M0iwUaM",
+  authDomain: "mylamborghini.firebaseapp.com",
+  projectId: "mylamborghini",
+  storageBucket: "mylamborghini.appspot.com",
+  messagingSenderId: "817085836076",
+  appId: "1:817085836076:web:dafa36f41d1ec24a5c5a89"
+};
+const app = initializeApp(firebaseConfig);
+
+const db = getFirestore(app);
+
+const auth = getAuth(app);
+
+const provider = new GoogleAuthProvider();
+const ADMIN_EMAIL = "ayeshlakshitha0311@gmail.com";
+
+signInWithPopup(auth, provider)
+  .then(() => {
+
+    onAuthStateChanged(auth, (user) => {
+
+      if (!user) {
+        alert("Login required");
+        location.href = "Main.html";
+        return;
+      }
+
+      if (user.email !== ADMIN_EMAIL) {
+        alert("Access denied");
+        location.href = "Main.html";
+        return;
+      }
+
+      // AUTO LOAD ORDERS
+      loadOrders();
+
+    });
+
+  });
+
+/* ORDERS */
+window.loadOrders = async function () {
+
+  // SHOW LOADER
+  document.getElementById("adminLoading").style.display = "flex";
+
+  let percent = 0;
+
+  const fill = document.getElementById("adminFill");
+  const text = document.getElementById("adminPercent");
+
+  const interval = setInterval(() => {
+
+    percent += 10;
+
+    fill.style.width = percent + "%";
+
+    text.innerText = percent + "%";
+
+    if(percent >= 100){
+      clearInterval(interval);
+    }
+
+  }, 120);
+
+  // FIREBASE LOAD
+  const snap = await getDocs(collection(db, "orders"));
+
+  setTimeout(() => {
+
+    let html = `<div class="grid">`;
+
+    snap.forEach(doc => {
+
+      const d = doc.data();
+
+      let cart = "";
+
+      if (d.cart?.length) {
+
+        d.cart.forEach(i => {
+
+          cart += `
+            <div class="row">
+              <span>${i.name}</span>
+              <span>Rs ${i.price}</span>
+            </div>
+          `;
+
+        });
+
+      } else {
+
+        cart = `<div class="empty">No items</div>`;
+      }
+
+      html += `
+        <div class="card">
+
+          <div class="card-header">
+            <h3>${d.fullname}</h3>
+            <div class="price">Rs ${d.total}</div>
+          </div>
+
+          <div class="info">
+            <p>📞 ${d.phone}</p>
+            <p>📍 ${d.address}</p>
+            <p>👤 ${d.username}</p>
+            <p>📧 ${d.userEmail}</p>
+            <p>🕒 ${d.lastLogin}</p>
+          </div>
+
+          <div class="cart">
+            <b>🛒 Items</b>
+            ${cart}
+          </div>
+
+        </div>
+      `;
+    });
+
+    html += `</div>`;
+
+    document.getElementById("output").innerHTML = html;
+
+    // HIDE LOADER
+    document.getElementById("adminLoading").style.display = "none";
+
+  }, 1500);
+
+};
+
+/* PRODUCTS */
+window.loadProducts = function () {
+  document.getElementById("output").innerHTML =
+    `<div class="title">🛍 Products Section Coming Soon</div>`;
+};
+window.loadProducts = async function () {
+
+  document.getElementById("adminLoading").style.display = "flex";
+
+  let percent = 0;
+  const fill = document.getElementById("adminFill");
+  const text = document.getElementById("adminPercent");
+
+  const interval = setInterval(() => {
+    percent += 10;
+    fill.style.width = percent + "%";
+    text.innerText = percent + "%";
+    if (percent >= 100) clearInterval(interval);
+  }, 100);
+
+  const snap = await getDocs(collection(db, "products"));
+
+  setTimeout(() => {
+
+    let html = `<div class="grid">`;
+
+    snap.forEach(docSnap => {
+
+      const p = docSnap.data();
+
+      html += `
+        <div class="card">
+
+          <div class="card-header">
+            <h3>${p.name}</h3>
+            <div class="price">Rs ${p.price}</div>
+          </div>
+
+          <img src="${p.image}" style="
+            width:100%;
+            height:200px;
+            object-fit:cover;
+            border-radius:12px;
+            margin:10px 0;
+          ">
+
+          <div class="info">
+            <p>📦 Product ID: ${docSnap.id}</p>
+          </div>
+
+          <button onclick="deleteProduct('${docSnap.id}')" style="
+            width:100%;
+            padding:10px;
+            margin-top:10px;
+            border:none;
+            border-radius:10px;
+            background:red;
+            color:white;
+            cursor:pointer;
+          ">
+            🗑 Delete Product
+          </button>
+
+        </div>
+      `;
+    });
+
+    html += `</div>`;
+
+    document.getElementById("output").innerHTML = html;
+
+    document.getElementById("adminLoading").style.display = "none";
+
+  }, 1000);
+};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Seller Profile</title>
+
+  <link rel="stylesheet" href="seller2.css">
+  <script type="module" src="seller2.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #0f0f0f;
+      color: white;
+    }
+    .badges{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+
+.badge{
+  background:#00ff9940;
+  color:#00ff99;
+  padding:6px 12px;
+  border-radius:30px;
+  font-size:13px;
+}
+
+    .seller-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 20px;
+      background: #1a1a1a;
+    }
+
+    .seller-header img {
+      width: 85px;
+      height: 85px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .verified {
+      color: #00ff99;
+      font-weight: bold;
+    }
+
+    .seller-info {
+      padding: 20px;
+      background: #151515;
+    }
+
+    .info-grid {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .info-box {
+      background: #1e1e1e;
+      padding: 10px 15px;
+      border-radius: 10px;
+      min-width: 120px;
+      text-align: center;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .card {
+      background: #1e1e1e;
+      padding: 10px;
+      border-radius: 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .price {
+      color: #00ff99;
+      font-weight: bold;
+    }
+
+    .bio {
+      margin-top: 8px;
+      color: #ccc;
+      font-size: 14px;
+    }
+    .store-banner img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+}
+
+    .btn {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #00ff99;
+      color: black;
+      font-weight: bold;
+    }
+    .store-banner{
+  width:100%;
+}
+
+.store-banner img{
+  width:100%;
+  height:280px;
+  object-fit:cover;
+  display:block;
+}
+
+.seller-header{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:20px;
+  background:#1a1a1a;
+}
+
+.seller-header img{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  object-fit:cover;
+}
+  </style>
+
+</head>
+
+<body>
+
+<!-- STORE BANNER -->
+<div class="store-banner">
+  <img id="storeBanner" src="">
+</div>
+
+<!-- SELLER HEADER -->
+<div class="seller-header">
+
+  <img id="sellerLogo" src="">
+
+  <div>
+    <h1 id="sellerName">Loading...</h1>
+    <span class="verified">✔ Verified Seller</span>
+  </div>
+
+</div>
+
+<!-- SELLER DETAILS -->
+<div class="seller-info">
+
+  <p id="sellerBio" class="bio">Loading seller info...</p>
+
+  <div class="info-grid">
+
+    <div class="info-box">
+      ⭐ <span id="sellerRating">0.0</span><br>
+      Rating
+    </div>
+
+    <div class="info-box">
+      📦 <span id="productCount">0</span><br>
+      Products
+    </div>
+
+    <div class="info-box">
+      📅 <span id="joinedDate">N/A</span><br>
+      Joined
+    </div>
+
+  </div>
+
+<button class="btn" id="chatBtn">💬 Chat with Seller</button>
+
+</div>
+
+<div class="products" id="sellerProducts">
+  Loading products...
+</div>
+
+</body>
+</html>

@@ -1,0 +1,514 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Checkout - LeanGelo</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+
+      background:#0f0f0f;
+      color:white;
+      font-family:Arial,sans-serif;
+
+      min-height:100vh;
+      padding:40px;
+    }
+
+    .checkout-container{
+
+      max-width:1200px;
+      margin:auto;
+
+      display:grid;
+      grid-template-columns:1fr 400px;
+      gap:30px;
+    }
+
+    .glass{
+
+      background:rgba(255,255,255,0.05);
+
+      border:1px solid rgba(255,255,255,0.1);
+
+      backdrop-filter:blur(20px);
+
+      border-radius:25px;
+
+      padding:30px;
+    }
+
+    h1{
+      margin-bottom:25px;
+      font-size:35px;
+    }
+
+    .input-group{
+      margin-bottom:18px;
+    }
+
+    .input-group label{
+      display:block;
+      margin-bottom:8px;
+      color:#ccc;
+    }
+
+    .input-group input,
+    .input-group textarea{
+
+      width:100%;
+      padding:15px;
+
+      border:none;
+      outline:none;
+
+      border-radius:15px;
+
+      background:#1c1c1c;
+      color:white;
+
+      font-size:15px;
+    }
+
+    textarea{
+      min-height:120px;
+      resize:none;
+    }
+
+    .cart-item{
+
+      display:flex;
+      justify-content:space-between;
+
+      padding:15px 0;
+
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    .total{
+
+      margin-top:20px;
+
+      display:flex;
+      justify-content:space-between;
+
+      font-size:22px;
+      font-weight:bold;
+    }
+
+    .checkout-btn{
+
+      width:100%;
+      margin-top:30px;
+
+      padding:18px;
+
+      border:none;
+      border-radius:18px;
+
+      background:gold;
+      color:black;
+
+      font-size:18px;
+      font-weight:bold;
+
+      cursor:pointer;
+
+      transition:0.3s;
+    }
+
+    .checkout-btn:hover{
+      transform:scale(1.02);
+    }
+
+    .payment-box{
+
+      margin-top:25px;
+
+      background:#151515;
+
+      border-radius:18px;
+
+      padding:18px;
+    }
+
+    .payment-box h3{
+      margin-bottom:10px;
+    }
+  
+#loadingScreen{
+
+  position:fixed;
+  inset:0;
+
+  background:rgba(0,0,0,0.85);
+
+  display:none;
+
+  justify-content:center;
+  align-items:center;
+
+  z-index:9999;
+}
+
+.loader-box{
+
+  width:350px;
+
+  background:#151515;
+
+  border-radius:25px;
+
+  padding:30px;
+
+  text-align:center;
+
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+.loading-bar{
+
+  width:100%;
+  height:18px;
+
+  background:#222;
+
+  border-radius:20px;
+
+  overflow:hidden;
+
+  margin-top:20px;
+}
+
+#loadingFill{
+
+  width:0%;
+  height:100%;
+
+  background:gold;
+
+  transition:0.2s;
+}
+
+#loadingPercent{
+
+  margin-top:15px;
+
+  font-size:22px;
+  font-weight:bold;
+
+  color:gold;
+}
+
+
+
+    .secure{
+      color:lime;
+      margin-top:15px;
+      font-size:14px;
+    }
+
+    @media(max-width:900px){
+
+      .checkout-container{
+        grid-template-columns:1fr;
+      }
+
+    }
+    
+
+  </style>
+</head>
+
+<body>
+
+<div class="checkout-container">
+
+  <!-- LEFT -->
+  <div class="glass">
+
+    <h1>💳 Checkout</h1>
+
+    <div class="input-group">
+      <label>Full Name</label>
+      <input type="text" id="fullname">
+    </div>
+
+    <div class="input-group">
+      <label>Address</label>
+      <input type="text" id="address">
+    </div>
+
+    <div class="input-group">
+      <label>Phone Number</label>
+      <input type="text" id="phone">
+    </div>
+
+    <div class="input-group">
+      <label>Postal Code</label>
+      <input type="text" id="postal">
+    </div>
+
+    <div class="input-group">
+      <label>Notes</label>
+      <textarea id="notes"></textarea>
+    </div>
+
+    <div class="payment-box">
+
+      <h3>💎 Payment Method</h3>
+
+      <p>Cash On Delivery</p>
+
+      <div class="secure">
+        🔒 Secure Checkout Protected
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- RIGHT -->
+  <div class="glass">
+
+    <h1>🛒 Order Summary</h1>
+
+    <div id="cartItems"></div>
+
+    <div class="total">
+      <span>Total</span>
+      <span>Rs <span id="total">0</span></span>
+    </div>
+
+    <button class="checkout-btn" onclick="placeOrder()">
+      Place Order
+    </button>
+
+  </div>
+<!-- LOADING SCREEN -->
+
+<div id="loadingScreen">
+
+  <div class="loader-box">
+
+    <h2>Processing Order...</h2>
+
+    <div class="loading-bar">
+
+      <div id="loadingFill"></div>
+
+    </div>
+
+    <p id="loadingPercent">0%</p>
+
+  </div>
+
+</div>
+
+
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+import {
+  getAuth,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
+import {
+  getFirestore,
+  collection,
+  addDoc
+} from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
+
+// ================= FIREBASE =================
+const firebaseConfig = {
+  apiKey: "AIzaSyBASJQed83D5iCtGOYES8LfqAv5M0iwUaM",
+  authDomain: "mylamborghini.firebaseapp.com",
+  projectId: "mylamborghini",
+  storageBucket: "mylamborghini.firebasestorage.app",
+  messagingSenderId: "817085836076",
+  appId: "1:817085836076:web:dafa36f41d1ec24a5c5a89"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+// ================= CART =================
+const cart = JSON.parse(localStorage.getItem("cart")) || [];
+const cartItems = document.getElementById("cartItems");
+
+let total = 0;
+
+function loadCart() {
+
+  cartItems.innerHTML = "";
+  total = 0;
+
+  cart.forEach((item) => {
+
+    const qty = item.quantity || 1;
+
+    const itemTotal =
+      Number(item.price) * qty;
+
+    total += itemTotal;
+
+    cartItems.innerHTML += `
+      <div class="cart-item">
+
+        <div style="display:flex;align-items:center;gap:15px;width:100%;">
+
+          <img
+            src="${item.image}"
+            width="70"
+            height="70"
+            style="border-radius:10px;object-fit:cover;">
+
+          <div>
+
+            <h3>${item.name}</h3>
+
+            <p>Qty : ${qty}</p>
+
+            <p>Price : Rs ${item.price}</p>
+
+            <p><strong>Subtotal : Rs ${itemTotal}</strong></p>
+
+          </div>
+
+        </div>
+
+      </div>
+    `;
+  });
+
+  document.getElementById("total").innerText = total;
+}
+loadCart();
+
+// ================= AUTH =================
+let currentUser = null;
+
+onAuthStateChanged(auth, (user) => {
+  currentUser = user;
+});
+
+// ================= SAFE DOWNLOAD =================
+function downloadFile(url) {
+  if (!url) return;
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.download = "";
+
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+// ================= IMPORTANT: FORCE ONE BY ONE =================
+async function downloadAll(items) {
+  for (const item of items) {
+
+    const url = item.downloadUrl || item.image;
+
+    if (url) {
+      downloadFile(url);
+
+      // small delay helps browser not block
+      await new Promise(r => setTimeout(r, 1200));
+    }
+
+  }
+}
+
+// ================= PLACE ORDER =================
+window.placeOrder = async () => {
+
+  if (!currentUser) {
+    alert("Please login first");
+    return;
+  }
+
+  const downloadableItems = cart.filter(
+  item => item.downloadUrl || item.image
+);
+
+  const loadingScreen = document.getElementById("loadingScreen");
+  const loadingFill = document.getElementById("loadingFill");
+  const loadingPercent = document.getElementById("loadingPercent");
+
+  loadingScreen.style.display = "flex";
+
+  let percent = 0;
+  const loader = setInterval(() => {
+    if (percent < 90) {
+      percent += 5;
+      loadingFill.style.width = percent + "%";
+      loadingPercent.innerText = percent + "%";
+    }
+  }, 100);
+
+  try {
+
+    const orderData = {
+      fullname: document.getElementById("fullname").value,
+      address: document.getElementById("address").value,
+      phone: document.getElementById("phone").value,
+      postal: document.getElementById("postal").value,
+      notes: document.getElementById("notes").value,
+      total: total,
+      cart: cart,
+      createdAt: new Date().toISOString(),
+      userEmail: currentUser.email,
+      userPhoto: currentUser.photoURL || "",
+      username: currentUser.displayName || currentUser.email.split("@")[0]
+    };
+console.log(JSON.stringify(orderData.cart, null, 2));
+    await addDoc(collection(db, "orders"), orderData);
+
+    clearInterval(loader);
+
+    loadingFill.style.width = "100%";
+    loadingPercent.innerText = "100%";
+
+    setTimeout(async () => {
+
+  if (downloadableItems.length > 0) {
+    await downloadAll(downloadableItems);
+  }
+
+  alert("Order Placed Successfully 💎");
+
+  localStorage.removeItem("cart");
+  window.location.href = "Main.html";
+
+}, 700);
+
+  } catch (err) {
+
+    clearInterval(loader);
+    loadingScreen.style.display = "none";
+
+    console.error(err);
+    alert("Order Failed ❌");
+  }
+  
+ 
+};
+
+
+</script>
+</body>
+</html>
+
