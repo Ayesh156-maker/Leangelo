@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="dashboard.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <title>Seller Dashboard</title>
+  <title>LeanGelo - Seller Dashboard</title>
   <script type="module" src="dashboard.js"></script>
 </head>
 
@@ -11,10 +13,13 @@
 
 <div class="layout">
 
-  <div class="sidebar">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
     <div>
       <div class="brand">
-        <a href="Main.html"><img src="https://res.cloudinary.com/dxpizcvi5/image/upload/v1778826589/ChatGPT_Image_Apr_28_2026_05_39_55_PM_eucvov.png"></a>
+        <a href="landing.html">
+          <img src="https://res.cloudinary.com/dxpizcvi5/image/upload/v1778826589/ChatGPT_Image_Apr_28_2026_05_39_55_PM_eucvov.png" alt="LeanGelo Logo">
+        </a>
         <div>
           <h2>LeanGelo</h2>
           <p>Seller Panel</p>
@@ -23,103 +28,130 @@
 
       <div class="menu">
         <div class="store-info">
-    <h2 id="dashboardStoreName" ></h2>
-  </div>
+          <h2 id="dashboardStoreName"></h2>
+        </div>
         <a class="active" href="dashboard.html">🏠 Dashboard</a>
-<a href="products.html">📦 Products</a>
-<a href="orders.html">🛒 Orders</a>
+        <a href="products.html">📦 Products</a>
+        <a href="orders.html">🛒 Orders</a>
         <a href="analytics.html">📈 Analytics</a>
-        
-        <a>⚙ Settings</a>
+        <a href="#">⚙ Settings</a>
         <a href="edit-store.html">🏪 My Store</a>
       </div>
     </div>
 
-    <a href="seller-form.html">
-      <button class="addBtn" id="addProductBtn">+ Add Product</button>
+    <a href="seller-form.html" style="text-decoration: none;">
+      <button class="addBtn" id="addProductBtn" style="width: 100%;">+ Add Product</button>
     </a>
-  </div>
+  </aside>
 
-  <div id="productsSection"></div>
+  <!-- MAIN CONTENT AREA -->
+  <main class="main">
 
-  <div class="main">
+    <!-- TOPBAR / HEADER -->
+    <header class="topbar" id="dashboardHeader">
+      <img id="dashboardBanner" class="banner-bg" alt="Banner">
 
-   <div class="topbar" id="dashboardHeader">
+      <div class="header-content">
+        <div class="user-info" onclick="toggleProfileMenu()">
+          <img id="userPhoto" class="avatar" alt="User Avatar">
+          <div>
+            <div id="userName" style="font-weight: 600;"></div>
+            <div id="userEmail" style="font-size: 12px; color: var(--text-muted);"></div>
+          </div>
+        </div>
 
-  <img id="dashboardBanner" class="banner-bg">
-
-  <div class="header-content">
-
-    <div class="user-info">
-      <img id="userPhoto" class="avatar">
-      <div>
-        <div id="userName"></div>
-        <div id="userEmail"></div>
-        
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <button id="loginBtn" class="loginBtn" onclick="googleLogin()">Login</button>
+          <button class="deleteBtn" onclick="logout()">Logout</button>
+        </div>
       </div>
+
+      
+    </header>
+
+    <!-- STATS CARDS -->
+   <section class="stats">
+
+    <!-- TOTAL PRODUCTS -->
+    <div class="card">
+
+
+        <div class="stat-info">
+            <h3>🛍️Total Products</h3>
+
+            <div class="num" id="myProducts">
+                0
+            </div>
+        </div>
+
     </div>
 
-    <button id="loginBtn" class="loginBtn" onclick="googleLogin()">Login</button>
-    <button class="deleteBtn" onclick="logout()">Logout</button>
 
-  </div>
-<div id="userProfile" class="user-profile">
+    <!-- TOTAL ORDERS -->
+    <div class="card">
 
-  <img id="userAvatarClick" class="avatar" onclick="toggleProfileMenu()">
 
-  <div id="profileMenu" class="profile-menu">
+        <div class="stat-info">
+            <h3> 🛒Total Orders</h3>
 
-    <div onclick="openStore()">🏪 My Store</div>
-    <div onclick="goDashboard()">📊 Dashboard</div>
-    <div onclick="logout()">🚪 Logout</div>
+            <div class="num" id="myOrders">
+                0
+            </div>
+        </div>
 
-  </div>
-
-</div>
-</div>
-    <div class="stats">
-      <div class="card">
-        <h3>Total Products</h3>
-        <div class="num" id="myProducts">0</div>
-      </div>
-      <div class="card">
-        <h3>Total Orders</h3>
-        <div class="num" id="myOrders">0</div>
-      </div>
-      <div class="card">
-        <h3>Total Earnings</h3>
-        <div class="num" id="myEarnings">Rs 0</div>
-      </div>
     </div>
 
-    <div class="chartContainer">
+
+    <!-- TOTAL EARNINGS -->
+    <div class="card">
+        <div class="stat-info">
+            <h3>$Total Earnings</h3>
+
+            <div class="num" id="myEarnings">
+                Rs 0
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- ANALYTICS CHARTS -->
+    <section class="chartContainer">
       <h2>Sales Analytics</h2>
       <canvas id="salesChart"></canvas>
-    </div>
+    </section>
 
-    <div class="chartContainer">
+    <section class="chartContainer">
       <h2>Revenue Analytics</h2>
       <canvas id="salesLineChart"></canvas>
-    </div>
+    </section>
 
-    <h2>📦 My Products</h2>
-    <div class="products" id="myProductList"></div>
+    <!-- PRODUCTS SECTION -->
+    <section style="margin-top: 35px;">
+      <h2 style="font-size: 22px; margin-bottom: 15px;">📦 My Products</h2>
+      <div id="productsSection"></div>
+      <div class="products-grid" id="myProductList"></div>
+    </section>
 
-    <div class="chartContainer" style="margin-top: 30px;">
-      <h2>💬 Live Messages & Chats</h2>
-      <div id="chatSection" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; margin-top: 15px;">
-        </div>
-    </div>
+    <!-- NON DIGITAL ORDERS -->
+    <section class="premium-section">
+      <h2>📦 Non-Digital Orders</h2>
+      <div id="nonDigitalOrders" class="order-grid"></div>
+    </section>
 
-  </div>
+    <!-- LIVE CHAT SECTION -->
+    <section class="premium-section chat-premium">
+      <div class="section-header">
+        <h2>💬 Live Messages & Chats</h2>
+        <span class="online-status"><span class="red-dot" style="display:inline-block; margin-right:5px;"></span> Live</span>
+      </div>
+      <div id="chatSection" class="chat-grid" style="margin-top: 20px;"></div>
+    </section>
+
+  </main>
 
 </div>
 
-  </div>
-</div>
-</div>
-  
- 
-</div>
 </body>
 </html>

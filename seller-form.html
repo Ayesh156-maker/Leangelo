@@ -468,6 +468,7 @@ async function submitSeller() {
 
   const productFile = document.getElementById("productImage").files[0];
   const digitalFile = document.getElementById("digitalFile").files[0];
+  
 
 let digitalRes = null;
   
@@ -486,6 +487,10 @@ const productRes = await uploadImage(productFile, (p) => {
   document.getElementById("uploadPercent").innerText =
     "Product: " + p + "%";
 });
+const previewImage = productRes.secure_url.replace(
+  "/upload/",
+  "/upload/w_800,q_40,f_auto/"
+);
 if (
   document.getElementById("category").value === "digital-art" &&
   digitalFile
@@ -515,6 +520,8 @@ if (!productRes.secure_url) {
   brand: document.getElementById("brand").value,
   location: document.getElementById("location").value,
    sellerId: auth.currentUser.uid,
+    sellerEmail: auth.currentUser.email,
+
 
   price: Number(document.getElementById("price").value),
   tags: document.getElementById("tags").value,
@@ -522,7 +529,8 @@ if (!productRes.secure_url) {
   ? digitalRes.secure_url
   : "",
 
-  image: productRes.secure_url,
+  image: previewImage,
+   originalImage: productRes.secure_url,
 
   orders: 0,
   views: 0,

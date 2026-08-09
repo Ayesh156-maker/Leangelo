@@ -1,190 +1,221 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>LeanGelo Arts</title>
 
-    <link rel="stylesheet" href="style.css">
-<script type="module" src="app.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>LeanGelo | Luxury Wall Art</title>
 
+<link rel="stylesheet" href="landing.css">
 
-
-    <style>
-     
-
-
-    </style>
 </head>
 
-<!-- LOADING SCREEN -->
-<div id="loadingScreen">
 
-  <div class="loader-box">
-
-    <h2>Processing Order...</h2>
-
-    <div class="loading-bar">
-      <div id="loadingFill"></div>
-    </div>
-
-    <p id="loadingPercent">0%</p>
-
-  </div>
-
-</div>
 <body>
-    <div id="imageModal" class="modal">
 
-    <div class="modal-content">
-        <span class="close" onclick="closeModal()">&times;</span>
 
-        <div class="view-layout">
+<header>
 
-            <img id="modalImage">
-
-            <h2 id="modalTitle"></h2>
-
-            <div class="price" id="modalPrice"></div>
-
-            <div class="product-description">
-                <p id="modalDescription"></p>
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-<div class="search-row">
-
-    <select id="categoryFilter" onchange="filterProducts()">
-        <option value="">All Categories</option>
-        <option value="wall-art">Wall Art</option>
-        <option value="digital-art">Digital Art</option>
-        <option value="poster">Poster</option>
-        <option value="logo-design">Logo Design</option>
-    </select>
-
-    <div class="search-box">
-        <span class="search-icon">🔍</span>
-
-        <input
-            type="text"
-            id="searchInput"
-            placeholder="Search artworks, posters, logos..."
-            onkeyup="filterProducts()"
-        >
-    </div>
-
+<div class="logo">
+Lean<span>Gelo</span>
 </div>
 
-<div class="products-grid" id="productsGrid"></div>
 
-
-
-<div class="products-grid" id="productsGrid"></div>
-<div id="checkoutModal" class="modal">
-    <div class="modal-content glass">
-        <span class="close" onclick="closeCheckout()">&times;</span>
-        <h2>Checkout</h2>
-        
-         <div class="check">
-  <input type="text" placeholder="Full Name" id="fullname">
-  <input type="text" placeholder="Address" id="address">
-  <input type="text" placeholder="Phone Number" id="phonenumber">
-  <input type="text" placeholder="Postal Code" id="postal">
-  <textarea placeholder="Notes (optional)" id="notes"></textarea>
-</div>
-
-<p class="price">Payment Gateway Coming Soon</p>
-
-      <button class="btn-lux" onclick="placeOrder()">Place Order</button>
-    </div>
-</div>
- 
-<nav class="navbar">
-        <a href="Main.html"><img src="https://res.cloudinary.com/dxpizcvi5/image/upload/v1778826589/ChatGPT_Image_Apr_28_2026_05_39_55_PM_eucvov.png" style="height: 50px;" id="logo78"></a>
-    <div class="nav-logo">LeanGelo Sri Lanka</div>
-
-
-    <ul class="nav-links">
-        <li><a href="Main.html" id="main">Home</a></li>
-        
-    
-       <div id="userProfile" style="position:relative;">
-  
-  <div id="userProfileBtn" onclick="toggleProfileMenu()" style="cursor:pointer;">
-    <img
- id="userPhotoSmall"
- style="
- width:35px;
- height:35px;
- border-radius:50%;
- "
->
-  </div>
-
-  <div id="profileMenu" class="profile-menu">
-    <p id="profileName"></p>
-
-    <button id="becomeSellerBtn" onclick="goSellerPage()" class="profile-btn">
-  🚀 Become a Seller
-</button>
-    <button onclick="goDashboard()" class="profile-btn" id="dashboardBtn">
-      📊 My Dashboard
-    </button>
-
-    <button onclick="logout()" class="profile-btn logout-btn">
-      🚪 Logout
-    </button>
-  </div>
- <li>
-    <a href="#" id="googleLoginBtn" onclick="googleLogin()">Login</a>
-</li>
-</div>
-
-    <div class="cart-icon" onclick="toggleCart()">
-        🛒 <span id="cartCount">0</span>
-    </div>
+<nav>
+<a href="index.html">Home</a>
+<a href="landing.html">Collection</a>
+<a href="#">Artists</a>
+<a href="#">AI Art</a>
+<a href="#">Contact</a>
 </nav>
 
-  </div>
-</div>
-<div id="cartPanel" class="cart-panel glass">
-    
 
-    <div id="cartItems"></div>
-    <div class="cart-header">
-        
-        <span class="cart-close" onclick="closeCart()">✖</span>
-        
-        <div class="cart-icon" onclick="toggleCart()">
-            
-        </div>
-    </div>
-    <h2>🛒 Your Cart</h2>
-        <h3>Total: Rs <span id="cartTotal">0</span></h3>
-        <div id="userProfile" style="display:flex;align-items:center;gap:10px;margin-left:15px;">
-  
-</div>
-<div id="productsGrid"></div>
-
-<button class="checkout-btn" onclick="goCheckoutPage()">
-  Checkout
+<button onclick="window.location.href='landing.html'">
+Explore Art
 </button>
+
+</header>
+
+
+
+<section class="hero">
+
+
+<div class="hero-text">
+
+<h1>
+Transform Your Walls
+<br>
+Into <span>Luxury Stories</span>
+</h1>
+
+
+<p>
+Premium wall art created by talented artists
+and powered by modern AI technology.
+</p>
+
+
+<div>
+
+<button class="gold-btn" onclick="window.location.href='landing.html'">
+Explore Collection
+</button>
+
+
+<button class="outline-btn" onclick="window.location.href='artist-login.html'">
+Become Artist
+</button>
+
+</div>
+
+
 </div>
 
 
 
-  
+<div class="hero-image">
 
-    
-   
-    
-    <!-- JAVASCRIPT -->
-    
-</script>
+<img src="https://images.unsplash.com/photo-1549490349-8643362247b5">
+
+</div>
+
+
+</section>
+
+
+
+
+
+<section class="features">
+
+
+<h2>
+Why LeanGelo?
+</h2>
+
+
+<div class="cards">
+
+
+<div class="card">
+<h3>Premium Art</h3>
+<p>
+Luxury artworks designed for modern spaces.
+</p>
+</div>
+
+
+
+<div class="card">
+
+<h3>AI Creation</h3>
+
+<p>
+Create unique artwork using artificial intelligence.
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Artist Marketplace</h3>
+
+<p>
+Sell your creativity worldwide.
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+
+
+
+
+<section class="ai-section">
+
+
+<div>
+
+<h2>
+Create Art With AI
+</h2>
+
+
+<p>
+Imagine. Generate. Decorate.
+Your dream wall starts here.
+</p>
+
+
+<button class="gold-btn" onclick="window.location.href='ai-studio.html'">
+Try AI Studio
+</button>
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+<section class="collection">
+
+
+<h2>
+Featured Collection
+</h2>
+
+
+<div class="gallery">
+
+
+<img src="https://images.unsplash.com/photo-1577083552431-6e5fd01988d5">
+
+<img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262">
+
+<img src="https://images.unsplash.com/photo-1561214115-f2f134cc4912">
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<footer>
+
+<h2>
+LeanGelo
+</h2>
+
+<p>
+Luxury Art Marketplace
+</p>
+
+
+</footer>
+
+
+
+<script src="landing.js"></script>
 
 </body>
 </html>

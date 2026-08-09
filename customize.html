@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customize Store | LeanGelo</title>
+    <link rel="stylesheet" href="customize.css">
+</head>
+<body>
+
+    <div class="store-card">
+        <h1>👑 Customize Your Luxury Store</h1>
+        <p class="subtitle">Create your premium artist brand on LeanGelo marketplace.</p>
+
+        <!-- Banner Preview -->
+        <img id="bannerPreview" class="preview-banner" src="https://via.placeholder.com/1200x300?text=Luxury+Store+Banner">
+
+        <!-- Logo Preview -->
+        <div class="logo-row">
+            <img id="logoPreview" class="preview-logo" src="https://via.placeholder.com/150?text=Logo">
+        </div>
+
+        <div class="section-title">Store Information</div>
+
+        <div class="input-group">
+            <label>Store Name</label>
+            <input id="storeName" placeholder="Example: Ayesh Luxury Arts">
+        </div>
+
+        <div class="input-group">
+            <label>Store Category</label>
+            <select id="storeCategory">
+                <option>Wall Art</option>
+                <option>Digital Art</option>
+                <option>Photography</option>
+                <option>Luxury Design</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Store Description</label>
+            <textarea id="storeDescription" placeholder="Describe your artwork brand..."></textarea>
+        </div>
+
+        <div class="section-title">Brand Appearance</div>
+
+        <div class="input-group">
+            <label>Upload Store Logo</label>
+            <input type="file" id="fileLogo" accept="image/*">
+        </div>
+
+        <div class="input-group">
+            <label>Upload Store Banner</label>
+            <input type="file" id="fileBanner" accept="image/*">
+        </div>
+
+        <div class="section-title">Artist Details</div>
+
+        <div class="input-group">
+            <label>Artist Name</label>
+            <input id="artistName" placeholder="Your artist name">
+        </div>
+
+        <div class="input-group">
+            <label>Location</label>
+            <input id="location" placeholder="Country / City">
+        </div>
+
+        <div class="input-group">
+            <label>Social Media Link</label>
+            <input id="socialLink" placeholder="Instagram / Facebook / Website">
+        </div>
+
+        <div class="input-group">
+            <label>Contact Email</label>
+            <input id="contactEmail" placeholder="Business email">
+        </div>
+
+        <div class="section-title">Store Settings</div>
+
+        <div class="input-group">
+            <label>Featured Message</label>
+            <textarea id="featuredMessage" placeholder="Example: Premium handmade luxury wall arts..."></textarea>
+        </div>
+
+        <button id="saveStoreBtn">
+            <span>💎 <span id="saveText">Save Luxury Store</span></span>
+            <div id="loader" class="loader"></div>
+        </button>
+    </div>
+
+    <script type="module" src="customize.js"></script>
+</body>
+</html>

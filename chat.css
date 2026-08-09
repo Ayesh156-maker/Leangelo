@@ -1,403 +1,1824 @@
-.input-container {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px;
-  background: rgba(10, 10, 20, 0.95);
-  border-top: 1px solid rgba(255,255,255,0.1);
+/* =====================================================
+   LEANGELO LUXURY AI CHAT UI
+   Dark + Gold Premium Theme
+===================================================== */
+
+
+/* ================= GLOBAL ================= */
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
 }
 
-.input-container input {
-  flex: 1;
-  width: 100%;
-  min-width: 0;
-  padding: 14px 18px;
-  border-radius: 30px;
-  border: none;
-  outline: none;
-  background: #1b1f2a;
-  color: white;
-  font-size: 15px;
-}
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
 
-body {
-  font-family: 'Segoe UI', sans-serif;
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+body{
 
-  background: linear-gradient(135deg, #0b0c10, #11131a);
-  color: white;
-}
+    font-family:
+    'Segoe UI',
+    Arial,
+    sans-serif;
 
-/* ================= CHAT CONTAINER ================= */
-.chat-container {
-  width: 100%;
-  max-width: 950px;
-  height: 92vh;
+    height:100vh;
 
-  background: rgba(20, 20, 30, 0.6);
-  backdrop-filter: blur(25px);
+    display:flex;
 
-  border-radius: 25px;
-  overflow: hidden;
+    justify-content:center;
 
-  display: flex;
-  flex-direction: column;
+    align-items:center;
 
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow:
-    0 0 20px rgba(0, 255, 153, 0.08),
-    0 0 40px rgba(255, 0, 150, 0.08);
+
+    background:
+
+    radial-gradient(
+    circle at top,
+    #1a1620,
+    #050505
+    );
+
+
+    color:white;
+
+    overflow:hidden;
+
 }
 
-/* ================= HEADER ================= */
-.chat-header {
-  padding: 15px 20px;
 
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
 
-  background: linear-gradient(90deg, #00ff99, #ff3cac);
-  color: black;
+/* ================= APP ================= */
 
-  font-weight: bold;
+
+.chat-app{
+
+    width:100%;
+
+    height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    animation:
+    appLoad .6s ease;
+
 }
 
-.seller-profile {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+
+
+
+@keyframes appLoad{
+
+from{
+
+opacity:0;
+
+transform:translateY(25px);
+
 }
 
-.seller-profile img {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 2px solid white;
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
 }
+
+}
+
+
+
+
+/* ================= NAVBAR ================= */
+
+
+.chat-navbar{
+
+
+height:70px;
+
+
+position:fixed;
+
+
+top:0;
+
+left:0;
+
+right:0;
+
+
+z-index:100;
+
+
+
+display:flex;
+
+
+align-items:center;
+
+
+justify-content:space-between;
+
+
+
+padding:10px 25px;
+
+
+
+background:
+
+rgba(11,11,15,.88);
+
+
+
+backdrop-filter:
+blur(18px);
+
+
+
+border-bottom:
+
+1px solid
+rgba(212,175,55,.25);
+
+
+
+box-shadow:
+
+0 10px 40px
+rgba(0,0,0,.8);
+
+
+
+}
+
+
+
+
+.back-btn{
+
+
+background:none;
+
+border:none;
+
+
+color:#D4AF37;
+
+
+font-size:28px;
+
+
+cursor:pointer;
+
+
+transition:.3s;
+
+
+
+}
+
+
+.back-btn:hover{
+
+transform:
+translateX(-5px)
+scale(1.1);
+
+
+}
+
+
+
+
+/* ================= PROFILE ================= */
+
+
+
+.seller-profile{
+
+
+display:flex;
+
+
+align-items:center;
+
+
+gap:12px;
+
+
+cursor:pointer;
+
+
+transition:.3s;
+
+
+}
+
+
+
+.seller-profile:hover{
+
+
+transform:
+translateX(6px);
+
+
+}
+
+
+
+#chatSellerPhoto{
+
+    width:40px;
+    height:40px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:2px solid #D4AF37;
+
+    box-shadow:
+    0 0 12px rgba(212,175,55,.4);
+
+    transition:.3s;
+
+}
+.msg-avatar {
+
+    width:24px;
+    height:24px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:
+
+    1px solid rgba(212,175,55,.5);
+
+    box-shadow:
+
+    0 0 8px rgba(212,175,55,.25);
+
+}
+
+
+
+.seller-profile:hover #chatSellerPhoto{
+
+
+transform:
+scale(1.1)
+rotate(5deg);
+
+
+}
+
+
+
+
+#chatSellerName{
+
+
+font-size:18px;
+
+
+color:white;
+
+
+}
+
+
+
+
+
+/* ================= ONLINE STATUS ================= */
+
+
+
+#sellerOnlineStatus{
+
+
+display:flex;
+
+
+align-items:center;
+
+
+gap:7px;
+
+
+font-size:13px;
+
+
+font-weight:600;
+
+
+}
+
+
+
+.online-status{
+
+
+color:#00E676;
+
+
+}
+
+
+
+.online-status::before{
+
+
+content:"";
+
+
+width:9px;
+
+
+height:9px;
+
+
+background:#00E676;
+
+
+border-radius:50%;
+
+
+
+animation:
+
+onlinePulse 1.5s infinite;
+
+
+
+}
+
+
+
+.offline-status{
+
+
+color:#777;
+
+
+}
+
+
+
+.offline-status::before{
+
+
+content:"";
+
+
+width:9px;
+
+
+height:9px;
+
+
+background:#777;
+
+
+border-radius:50%;
+
+
+}
+
+
+
+
+@keyframes onlinePulse{
+
+
+0%{
+
+box-shadow:
+0 0 0 0
+rgba(0,230,118,.8);
+
+}
+
+
+
+70%{
+
+box-shadow:
+
+0 0 0 12px
+rgba(0,230,118,0);
+
+}
+
+
+
+100%{
+
+box-shadow:
+
+0 0 0 0
+rgba(0,230,118,0);
+
+}
+
+
+}
+
+
+
+
+
 
 /* ================= MESSAGES AREA ================= */
-.messages {
-  flex: 1;
-  overflow-y: auto;
-  padding: 15px;
 
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
 
-  background: radial-gradient(circle at top, #151a21, #0b0c10);
+
+.messages{
+
+
+position:absolute;
+
+
+top:70px;
+
+
+bottom:90px;
+
+
+left:0;
+
+
+right:0;
+
+
+
+overflow-y:auto;
+
+
+
+padding:
+
+30px 18px;
+
+
+
+display:flex;
+
+
+flex-direction:column;
+
+
+gap:15px;
+
+
+
+background:
+
+radial-gradient(
+circle at top,
+#18151d,
+#050505
+);
+
+
+
 }
 
-/* ================= MESSAGE BUBBLE ================= */
-.msg {
-  max-width: 72%;
-  padding: 10px 14px;
-  border-radius: 18px;
 
-  animation: pop 0.2s ease;
 
-  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+
+.messages::-webkit-scrollbar{
+
+
+width:6px;
+
+
 }
 
-@keyframes pop {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+
+
+.messages::-webkit-scrollbar-thumb{
+
+
+background:
+
+linear-gradient(
+#D4AF37,
+#8B6508
+);
+
+
+border-radius:20px;
+
+
 }
 
-/* ================= MY MESSAGE ================= */
-.me {
-  align-self: flex-end;
-  background: linear-gradient(135deg, #00ff99, #00c853);
-  color: black;
-  border-bottom-right-radius: 5px;
+
+
+
+/* ================= MESSAGE BUBBLES ================= */
+
+
+
+.msg,
+.message{
+
+
+max-width:72%;
+
+
+padding:
+
+12px 16px;
+
+
+border-radius:20px;
+
+
+animation:
+
+messageShow .35s ease;
+
+
+
+box-shadow:
+
+0 10px 25px
+rgba(0,0,0,.5);
+
+
+
 }
 
-/* ================= OTHER MESSAGE ================= */
-.other {
-  align-self: flex-start;
-  background: linear-gradient(135deg, #ff3cac, #784ba0);
-  color: white;
-  border-bottom-left-radius: 5px;
+
+
+@keyframes messageShow{
+
+
+from{
+
+
+opacity:0;
+
+
+transform:
+translateY(20px);
+
+
 }
 
-/* ================= MESSAGE WRAPPER ================= */
-.msg-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+
+
+to{
+
+
+opacity:1;
+
+
+transform:
+translateY(0);
+
+
 }
 
-.msg-avatar {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 2px solid rgba(255,255,255,0.3);
+
 }
 
-/* ================= INPUT AREA ================= */
-.input-container {
-  display: flex;
-  align-items: center;
-  gap: 10px;
 
-  padding: 12px;
 
-  background: rgba(10, 10, 20, 0.9);
-  border-top: 1px solid rgba(255,255,255,0.1);
+
+
+/* YOUR MESSAGE */
+
+
+.me{
+
+
+align-self:flex-end;
+
+
+background:
+
+
+linear-gradient(
+
+135deg,
+
+#D4AF37,
+
+#8B6508
+
+);
+
+
+
+color:#050505;
+
+
+
+border-bottom-right-radius:5px;
+
+
+
+box-shadow:
+
+
+0 0 25px
+rgba(212,175,55,.35);
+
+
 }
 
-/* INPUT */
-input {
-  flex: 1;
-  min-width: 0;
 
-  padding: 14px 16px;
-  border-radius: 30px;
 
-  border: none;
-  outline: none;
 
-  background: #1b1f2a;
-  color: white;
 
-  font-size: 14px;
+/* SELLER MESSAGE */
 
-  box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+
+.other{
+
+
+align-self:flex-start;
+
+
+
+background:
+
+
+linear-gradient(
+
+135deg,
+
+#1c1c26,
+
+#24242f
+
+);
+
+
+
+border:
+
+
+1px solid
+rgba(212,175,55,.35);
+
+
+
+color:white;
+
+
+
+border-bottom-left-radius:5px;
+
+
+}
+/* =====================================================
+   INPUT AREA + BUTTONS + DELIVERY + PREVIEW
+===================================================== */
+
+
+/* ================= INPUT FOOTER ================= */
+
+
+.input-area{
+
+
+position:fixed;
+
+
+bottom:20px;
+
+
+left:0;
+
+
+right:0;
+
+
+
+height:75px;
+
+
+
+display:flex;
+
+
+align-items:center;
+
+
+justify-content:center;
+
+
+gap:12px;
+
+
+
+padding:10px 20px;
+
+
+
+z-index:200;
+
+
+
+background:
+
+rgba(11,11,15,.85);
+
+
+
+backdrop-filter:
+
+blur(20px);
+
+
+
+border-top:
+
+1px solid
+rgba(212,175,55,.2);
+
+
+
 }
 
-/* ================= BUTTONS ================= */
-button {
-  padding: 12px 18px;
-  border: none;
-  border-radius: 25px;
 
-  cursor: pointer;
-  font-weight: bold;
 
-  transition: 0.2s ease;
+
+.input-wrapper{
+
+
+width:75%;
+
+
+max-width:900px;
+
+
+display:flex;
+
+
+align-items:center;
+
+
+gap:10px;
+
+
+
+background:
+
+#15151d;
+
+
+
+border:
+
+
+1px solid
+rgba(212,175,55,.25);
+
+
+
+border-radius:40px;
+
+
+
+padding:
+
+8px 12px;
+
+
+
+transition:.3s;
+
+
+
 }
 
-/* send button */
-#sendBtn {
-  background: linear-gradient(135deg, #00ff99, #ff3cac);
-  color: black;
+
+
+
+.input-wrapper:focus-within{
+
+
+border-color:#D4AF37;
+
+
+box-shadow:
+
+
+0 0 25px
+rgba(212,175,55,.25);
+
+
 }
 
-#sendBtn:hover {
-  transform: scale(1.05);
+
+
+
+
+#msgInput{
+
+
+flex:1;
+
+
+background:transparent;
+
+
+border:none;
+
+
+outline:none;
+
+
+color:white;
+
+
+
+font-size:15px;
+
+
+
+padding:
+
+12px 15px;
+
+
+
 }
 
-/* file button */
-#fileBtn {
-  background: #1f1f2e;
-  color: #00ff99;
-  border: 1px solid #00ff99;
+
+
+#msgInput::placeholder{
+
+
+color:#888;
+
+
 }
 
-#fileBtn:hover {
-  background: #00ff99;
-  color: black;
-  transform: scale(1.1);
+
+
+
+
+/* ================= SEND BUTTON ================= */
+
+
+#sendBtn{
+
+
+width:50px;
+
+
+height:50px;
+
+
+
+border-radius:50%;
+
+
+
+border:none;
+
+
+
+cursor:pointer;
+
+
+
+background:
+
+
+linear-gradient(
+
+135deg,
+
+#D4AF37,
+
+#8B6508
+
+);
+
+
+
+color:#050505;
+
+
+
+font-size:20px;
+
+
+
+display:flex;
+
+
+align-items:center;
+
+
+justify-content:center;
+
+
+
+box-shadow:
+
+
+0 0 20px
+rgba(212,175,55,.4);
+
+
+
+transition:.3s;
+
+
+
 }
 
-/* ================= FILE / IMAGE ================= */
-.msg img {
-  max-width: 200px;
-  border-radius: 12px;
+
+
+#sendBtn:hover{
+
+
+transform:
+
+
+rotate(-15deg)
+scale(1.15);
+
+
+
+box-shadow:
+
+
+0 0 40px
+rgba(212,175,55,.8);
+
+
 }
 
-/* ================= TIME ================= */
-.msg-time {
-  font-size: 10px;
-  opacity: 0.7;
-  margin-top: 4px;
-  display: block;
-  text-align: right;
+
+
+
+
+/* ================= FILE BUTTON ================= */
+
+
+
+#fileBtn{
+
+
+width:50px;
+
+
+height:50px;
+
+
+
+border-radius:50%;
+
+
+
+background:#15151d;
+
+
+
+border:
+
+1px solid #D4AF37;
+
+
+
+color:#D4AF37;
+
+
+
+font-size:22px;
+
+
+
+cursor:pointer;
+
+
+
+transition:.3s;
+
+
+
 }
+
+
+
+#fileBtn:hover{
+
+
+background:#D4AF37;
+
+
+color:black;
+
+
+
+transform:
+
+
+rotate(20deg)
+scale(1.15);
+
+
+
+}
+
+
+
+
+
+/* ================= DELIVERY BANNER ================= */
+
+
+
+.delivery-banner{
+
+
+margin-top:70px;
+
+
+
+background:
+
+
+linear-gradient(
+
+90deg,
+
+#111,
+
+#1d1b22
+
+)!important;
+
+
+
+color:white;
+
+
+
+border-bottom:
+
+
+1px solid
+rgba(212,175,55,.3)!important;
+
+
+
+animation:
+
+
+slideDown .5s ease;
+
+
+
+}
+
+
+
+#deliveryStatus{
+
+
+color:#D4AF37;
+
+
+}
+
+
+
+#deliverBtn{
+
+
+background:
+
+
+linear-gradient(
+
+135deg,
+
+#D4AF37,
+
+#8B6508
+
+);
+
+
+
+color:black;
+
+
+
+}
+
+
+
+#approveBtn{
+
+
+background:
+
+
+linear-gradient(
+
+135deg,
+
+#00E676,
+
+#00A152
+
+)!important;
+
+
+}
+
+
+
+
+@keyframes slideDown{
+
+
+from{
+
+
+opacity:0;
+
+
+transform:
+translateY(-30px);
+
+
+}
+
+
+
+to{
+
+
+opacity:1;
+
+
+transform:
+translateY(0);
+
+
+}
+
+
+}
+
+
+
+
+/* ================= IMAGE PREVIEW ================= */
+
+
+
+.image-preview-box{
+
+
+position:fixed;
+
+
+
+bottom:95px;
+
+
+left:25px;
+
+
+
+width:120px;
+
+
+height:120px;
+
+
+
+background:#15151d;
+
+
+
+border:
+
+
+2px solid #D4AF37;
+
+
+
+border-radius:15px;
+
+
+
+padding:8px;
+
+
+
+box-shadow:
+
+
+0 0 30px
+rgba(212,175,55,.35);
+
+
+
+animation:
+
+
+preview .3s ease;
+
+
+
+z-index:1000;
+
+
+
+}
+
+
+
+
+
+.image-preview-box img{
+
+
+width:100%;
+
+
+height:100%;
+
+
+object-fit:cover;
+
+
+
+border-radius:10px;
+
+
+}
+
+
+
+
+#removePreview{
+
+
+position:absolute;
+
+
+
+top:-10px;
+
+
+right:-10px;
+
+
+
+width:25px;
+
+
+height:25px;
+
+
+
+border-radius:50%;
+
+
+
+background:#ff4444;
+
+
+
+color:white;
+
+
+
+border:none;
+
+
+cursor:pointer;
+
+
+}
+
+
+
+
+
+@keyframes preview{
+
+
+from{
+
+
+opacity:0;
+
+
+transform:
+scale(.7);
+
+
+}
+
+
+to{
+
+
+opacity:1;
+
+
+transform:
+scale(1);
+
+
+}
+
+
+}
+
+
+
+
 
 /* ================= TYPING ================= */
-#typingIndicator {
-  min-height: 20px;
-  padding: 6px 15px;
 
-  font-size: 12px;
-  color: #ff3cac;
 
-  font-style: italic;
 
-  animation: blink 1s infinite alternate;
+/* ================= AI TYPING DOTS ================= */
+
+
+.typing-indicator{
+
+    position:fixed;
+
+    bottom:95px;   /* input area එකට උඩ */
+
+    left:25px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:5px;
+
+    height:25px;
+
+    z-index:150;
+
 }
 
-@keyframes blink {
-  from { opacity: 0.4; }
-  to { opacity: 1; }
+
+.typing-indicator span{
+
+    width:8px;
+    height:8px;
+
+    background:#D4AF37;
+
+    border-radius:50%;
+
+    display:block;
+
+    animation: typingDots 1.2s infinite ease-in-out;
+
+    box-shadow:
+    0 0 12px rgba(212,175,55,.8);
+
 }
 
-/* ================= SCROLLBAR ================= */
-.messages::-webkit-scrollbar {
-  width: 6px;
+
+
+.typing-indicator span:nth-child(1){
+
+    animation-delay:0s;
+
 }
 
-.messages::-webkit-scrollbar-thumb {
-  background: linear-gradient(#00ff99, #ff3cac);
-  border-radius: 10px;
-}
-#previewBox {
-  display: flex;
-  gap: 10px;
-  padding: 10px;
-  flex-wrap: wrap;
+
+.typing-indicator span:nth-child(2){
+
+    animation-delay:.15s;
+
 }
 
-.preview-item {
-  position: relative;
-  width: 80px;
-  height: 80px;
+
+.typing-indicator span:nth-child(3){
+
+    animation-delay:.3s;
+
 }
 
-.preview-item img {
-  width: 80px;
-  height: 80px;
-  object-fit: cover;
-  border-radius: 10px;
-  border: 2px solid #ffb547;
+
+
+
+@keyframes typingDots{
+
+
+0%, 60%, 100%{
+
+    transform:translateY(0);
+
+    opacity:.4;
+
 }
 
-.preview-item button {
-  position: absolute;
-  top: -6px;
-  right: -6px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: none;
-  background: red;
-  color: white;
-  font-size: 14px;
-  cursor: pointer;
-}
-.buyer-profile {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+
+30%{
+
+    transform:translateY(-12px);
+
+    opacity:1;
+
 }
 
-.buyer-profile img {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 2px solid white;
+
 }
-/* MESSAGE AREA */
+
+
+
+.typing-indicator span:nth-child(1){
+
+animation-delay:0s;
+
+}
+
+
+
+.typing-indicator span:nth-child(2){
+
+animation-delay:.2s;
+
+}
+
+
+
+.typing-indicator span:nth-child(3){
+
+animation-delay:.4s;
+
+}
+
+
+
+
+@keyframes typingDots{
+
+
+0%{
+
+transform:translateY(0);
+
+opacity:.4;
+
+}
+
+
+
+50%{
+
+transform:translateY(-8px);
+
+opacity:1;
+
+}
+
+
+
+100%{
+
+transform:translateY(0);
+
+opacity:.4;
+
+}
+
+
+}
+
+
+
+
+@keyframes typing{
+
+
+50%{
+
+
+opacity:.3;
+
+
+}
+
+
+}
+
+
+
+
+
+/* ================= REACTIONS ================= */
+
+
+
+.reaction-display{
+
+
+display:flex;
+
+
+gap:5px;
+
+
+
+margin-top:5px;
+
+
+}
+
+
+
+.emoji-reaction{
+
+
+background:#15151d;
+
+
+
+border:
+
+
+1px solid
+rgba(212,175,55,.3);
+
+
+
+color:white;
+
+
+
+padding:
+
+4px 10px;
+
+
+
+border-radius:20px;
+
+
+
+}
+
+
+
+
+
+#reactionBar{
+
+
+position:fixed;
+
+
+bottom:90px;
+
+
+
+left:50%;
+
+
+
+transform:
+
+translateX(-50%);
+
+
+
+background:#15151d;
+
+
+
+border:
+
+
+1px solid
+#D4AF37;
+
+
+
+padding:
+
+8px 15px;
+
+
+
+border-radius:30px;
+
+
+
+display:flex;
+
+
+gap:12px;
+
+
+
+box-shadow:
+
+
+0 0 30px
+rgba(212,175,55,.3);
+
+
+
+z-index:9999;
+
+
+
+}
+
+
+
+#reactionBar button{
+
+
+background:none;
+
+
+font-size:24px;
+
+
+border:none;
+
+
+cursor:pointer;
+
+
+}
+
+
+
+
+/* ================= MOBILE RESPONSIVE ================= */
+
+
+@media(max-width:600px){
+
+
+
+.chat-navbar{
+
+
+padding:
+
+10px 15px;
+
+
+}
+
+
+
+#chatSellerPhoto{
+
+
+width:45px;
+
+
+height:45px;
+
+
+}
+
+
+
+#chatSellerName{
+
+
+font-size:16px;
+
+
+}
+
+
+
 .messages{
-  flex:1;
-  overflow-y:auto;
-  padding:15px;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
+
+
+padding:
+
+20px 10px;
+
+
 }
 
-/* PREVIEW */
-#previewBox{
-  display:flex;
-  gap:10px;
-  padding:10px;
-  flex-wrap:wrap;
+
+
+.msg,
+.message{
+
+
+max-width:85%;
+
+
 }
 
-.preview-item{
-  position:relative;
-  width:80px;
-  height:80px;
+
+
+.input-area{
+
+
+bottom:0;
+
+
+height:70px;
+
+
+padding:
+
+8px;
+
+
 }
 
-.preview-item img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  border-radius:10px;
+
+
+.input-wrapper{
+
+
+width:100%;
+
+
 }
 
-.preview-item button{
-  position:absolute;
-  top:-5px;
-  right:-5px;
-  width:22px;
-  height:22px;
-  border:none;
-  border-radius:50%;
-  background:red;
-  color:white;
-  cursor:pointer;
-}
 
-/* INPUT AREA */
-.input-container{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:12px;
-  border-top:1px solid rgba(255,255,255,0.1);
-}
 
-/* FILE BUTTON */
 #fileBtn{
-  width:50px;
-  height:50px;
-  border:none;
-  border-radius:50%;
-  cursor:pointer;
+
+
+width:45px;
+
+
+height:45px;
+
+
 }
 
-/* INPUT FIELD */
-#msgInput{
-  flex:1;
-  width:100%;
-  padding:15px 20px;
-  border:none;
-  border-radius:30px;
-  outline:none;
-  font-size:15px;
-}
 
-/* SEND BUTTON */
+
 #sendBtn{
-  padding:14px 24px;
-  border:none;
-  border-radius:30px;
-  cursor:pointer;
+
+
+width:45px;
+
+
+height:45px;
+
+
 }
 
-/* TYPING */
-#typingIndicator{
-  min-height:20px;
-  padding:5px 15px;
-  font-size:12px;
-}
-.chat-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+
 }
 
-.red-dot{
-  width:12px;
-  height:12px;
-  background:red;
-  border-radius:50%;
+
+
+
+
+/* ================= PREMIUM HOVER EFFECTS ================= */
+
+
+
+.msg:hover{
+
+
+transform:
+
+translateY(-3px);
+
+
+
 }
 
-.last-msg{
-  color:#ccc;
-  margin-top:8px;
+
+
+.seller-profile:hover{
+
+
+filter:
+
+drop-shadow(
+0 0 10px
+rgba(212,175,55,.5)
+);
+
+
 }

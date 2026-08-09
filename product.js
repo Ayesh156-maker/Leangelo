@@ -305,6 +305,24 @@ function addToCart() {
   alert("Added To Cart");
 
 }
+
+document.addEventListener("contextmenu", e => {
+  e.preventDefault();
+});
+document.addEventListener("dragstart", e => {
+  if (e.target.tagName === "IMG") {
+    e.preventDefault();
+  }
+});
+setInterval(() => {
+  if (
+    window.outerWidth - window.innerWidth > 160 ||
+    window.outerHeight - window.innerHeight > 160
+  ) {
+    document.body.innerHTML =
+      "<h1>Developer Tools Not Allowed</h1>";
+  }
+}, 1000);
 function buyNow() {
 
   const qty =

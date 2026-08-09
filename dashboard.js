@@ -6,7 +6,6 @@ import {
   onAuthStateChanged,
   signOut
 } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
-
 import {
   getFirestore,
   collection,
@@ -16,50 +15,65 @@ import {
   where,
   onSnapshot
 } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
+import {
+  getDatabase,
+  ref,
+  onDisconnect,
+  set,
+  onValue,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.11.0/firebase-database.js";
+import { setupPresence } from "./presence.js";
 
-// ================= FIREBASE =================
+// ================= FIREBASE CONFIG =================
 const firebaseConfig = {
   apiKey: "AIzaSyBASJQed83D5iCtGOYES8LfqAv5M0iwUaM",
   authDomain: "mylamborghini.firebaseapp.com",
   projectId: "mylamborghini",
   storageBucket: "mylamborghini.firebasestorage.app",
   messagingSenderId: "817085836076",
-  appId: "1:817085836076:web:dafa36f41d1ec24a5c5a89"
+  appId: "1:817085836076:web:dafa36f41d1ec24a5c5a89",
+  databaseURL: "https://mylamborghini-default-rtdb.firebaseio.com"
 };
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const provider = new GoogleAuthProvider();
+const realtimeDB = getDatabase(app);
 
 // ================= GLOBALS =================
 let salesChart = null;
 let lineChart = null;
 
-// ================= LOGIN =================
+// ================= LOGIN & LOGOUT =================
 window.googleLogin = async () => {
-  await signInWithPopup(auth, provider);
+  try {
+    await signInWithPopup(auth, provider);
+  } catch (error) {
+    console.error("Login Error:", error);
+  }
 };
 
-// ================= LOGOUT =================
 window.logout = async () => {
   await signOut(auth);
-
   const loginBtn = document.getElementById("loginBtn");
-  if(loginBtn) loginBtn.style.display = "block";
+  if (loginBtn) loginBtn.style.display = "block";
 };
 
-// ================= AUTH =================
+// ================= AUTH STATE OBSERVER =================
 onAuthStateChanged(auth, (user) => {
-
   const loginBtn = document.getElementById("loginBtn");
 
   if (!user) {
-    if(loginBtn) loginBtn.style.display = "block";
+    if (loginBtn) loginBtn.style.display = "block";
     return;
   }
 
-  if(loginBtn) loginBtn.style.display = "none";
+  // Presence setup
+  setupPresence(realtimeDB, user);
+
+  if (loginBtn) loginBtn.style.display = "none";
 
   const email = user.email.toLowerCase().trim();
 
@@ -93,29 +107,11 @@ function loadStoreUI(uid) {
     if (name) name.innerText = store.name || "My Store";
   });
 }
-// ================= OPEN STORE =================
+
 window.openStore = () => {
   window.location.href = "edit-store.html";
 };
-window.addEventListener("DOMContentLoaded", () => {
 
-  const userProfile = document.getElementById("userProfile");
-  const profileMenu = document.getElementById("profileMenu");
-
-  if (userProfile && profileMenu) {
-
-    userProfile.addEventListener("click", (e) => {
-      e.stopPropagation();
-      profileMenu.classList.toggle("show");
-    });
-
-    document.addEventListener("click", () => {
-      profileMenu.classList.remove("show");
-    });
-
-  }
-
-});
 // ================= PRODUCTS =================
 function loadDashboard(email) {
   const q = query(collection(db, "products"), where("email", "==", email));
@@ -148,46 +144,37 @@ function loadDashboard(email) {
 // ================= ORDERS + CHARTS =================
 function listenOrders(email) {
   onSnapshot(collection(db, "orders"), (snapshot) => {
-
     let orders = 0;
     let earnings = 0;
 
     const monthly = {
-      Jan:0, Feb:0, Mar:0, Apr:0, May:0, Jun:0,
-      Jul:0, Aug:0, Sep:0, Oct:0, Nov:0, Dec:0
+      Jan: 0, Feb: 0, Mar: 0, Apr: 0, May: 0, Jun: 0,
+      Jul: 0, Aug: 0, Sep: 0, Oct: 0, Nov: 0, Dec: 0
     };
 
     snapshot.forEach((docSnap) => {
       const order = docSnap.data();
       if (!order.cart) return;
 
-      
       order.cart.forEach((item) => {
-console.log(item);
-console.log(email);
-  if (item.sellerEmail === email) {
+        if (item.sellerEmail === email) {
+          const qty = Number(item.quantity || 1);
+          const price = Number(item.price || 0);
 
-    const qty = Number(item.quantity || 1);
-    const price = Number(item.price || 0);
+          orders += qty;
+          earnings += price * qty;
 
-    // Quantity අනුව Orders Count
-    orders += qty;
+          const date = order.createdAt?.toDate
+            ? order.createdAt.toDate()
+            : new Date(order.createdAt);
 
-    // Quantity අනුව Earnings
-    earnings += price * qty;
+          const month = date.toLocaleString("en-US", { month: "short" });
 
-    const date = order.createdAt?.toDate
-      ? order.createdAt.toDate()
-      : new Date(order.createdAt);
-
-    const month = date.toLocaleString("en-US", {
-      month: "short"
-    });
-
-    monthly[month] += price * qty;
-  }
-
-});
+          if (monthly[month] !== undefined) {
+            monthly[month] += price * qty;
+          }
+        }
+      });
     });
 
     const myOrders = document.getElementById("myOrders");
@@ -202,172 +189,151 @@ console.log(email);
 
 // ================= CHARTS =================
 function updateCharts(labels, data) {
-
   const barCtx = document.getElementById("salesChart");
   const lineCtx = document.getElementById("salesLineChart");
 
   if (!barCtx || !lineCtx) return;
 
+  // Bar Chart
   if (salesChart) {
     salesChart.data.labels = labels;
     salesChart.data.datasets[0].data = data;
     salesChart.update();
   } else {
     salesChart = new Chart(barCtx, {
-  type: "bar",
-  data: {
-    labels,
-    datasets: [{
-      label: "Monthly Revenue",
-      data,
-      backgroundColor: "#ffb547",
-      borderRadius: 12,
-      borderSkipped: false,
-      maxBarThickness: 40
-    }]
-  },
-  options: {
-    responsive: true,
-    maintainAspectRatio: false,
-
-    plugins: {
-      legend: {
-        labels: {
-          color: "#ffffff",
-          font: {
-            size: 14,
-            weight: "bold"
+      type: "bar",
+      data: {
+        labels,
+        datasets: [{
+          label: "Monthly Revenue",
+          data,
+          backgroundColor: "#ffb547",
+          borderRadius: 12,
+          borderSkipped: false,
+          maxBarThickness: 40
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            labels: {
+              color: "#ffffff",
+              font: { size: 14, weight: "bold" }
+            }
+          },
+          tooltip: {
+            backgroundColor: "#111",
+            titleColor: "#fff",
+            bodyColor: "#ffb547",
+            padding: 12,
+            cornerRadius: 10
+          }
+        },
+        scales: {
+          x: {
+            ticks: { color: "#ffffff" },
+            grid: { color: "rgba(255,255,255,0.05)" }
+          },
+          y: {
+            beginAtZero: true,
+            ticks: { color: "#ffffff" },
+            grid: { color: "rgba(255,255,255,0.08)" }
           }
         }
-      },
-      tooltip: {
-        backgroundColor: "#111",
-        titleColor: "#fff",
-        bodyColor: "#ffb547",
-        padding: 12,
-        cornerRadius: 10
       }
-    },
-
-    scales: {
-      x: {
-        ticks: {
-          color: "#ffffff"
-        },
-        grid: {
-          color: "rgba(255,255,255,0.05)"
-        }
-      },
-
-      y: {
-        beginAtZero: true,
-        ticks: {
-          color: "#ffffff"
-        },
-        grid: {
-          color: "rgba(255,255,255,0.08)"
-        }
-      }
-    }
-  }
-});
+    });
   }
 
+  // Line Chart
   if (lineChart) {
     lineChart.data.labels = labels;
     lineChart.data.datasets[0].data = data;
     lineChart.update();
   } else {
-
     const ctx = lineCtx.getContext("2d");
-
-    const gradient = ctx.createLinearGradient(0,0,0,300);
-    gradient.addColorStop(0, "rgba(255,181,71,0.6)");
-    gradient.addColorStop(1, "rgba(255,181,71,0)");
+    const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+    gradient.addColorStop(0, "rgba(245, 166, 35, 0.35)");
+    gradient.addColorStop(1, "rgba(245, 166, 35, 0.0)");
 
     lineChart = new Chart(lineCtx, {
-  type: "line",
-  data: {
-    labels,
-    datasets: [{
-      label: "Revenue Trend",
-      data,
-      borderColor: "#ffb547",
-      backgroundColor: gradient,
-      fill: true,
-
-      tension: 0.4,
-      pointRadius: 5,
-      pointHoverRadius: 8,
-      pointBackgroundColor: "#fff",
-      pointBorderColor: "#ffb547",
-      pointBorderWidth: 3
-    }]
-  },
-
-  options: {
-    responsive: true,
-    maintainAspectRatio: false,
-
-    plugins: {
-      legend: {
-        labels: {
-          color: "#ffffff"
-        }
+      type: "line",
+      data: {
+        labels,
+        datasets: [{
+          label: "Earnings",
+          data,
+          borderColor: "#f5a623",
+          borderWidth: 2,
+          backgroundColor: gradient,
+          fill: true,
+          tension: 0.35,
+          pointRadius: 4,
+          pointHoverRadius: 6,
+          pointBackgroundColor: "#f5a623",
+          pointBorderColor: "#1b2130",
+          pointBorderWidth: 2
+        }]
       },
-
-      tooltip: {
-        backgroundColor: "#111",
-        bodyColor: "#ffb547",
-        cornerRadius: 10
-      }
-    },
-
-    scales: {
-      x: {
-        ticks: {
-          color: "#ffffff"
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: "#161b26",
+            titleColor: "#8c9ba5",
+            bodyColor: "#ffffff",
+            borderColor: "#2a3447",
+            borderWidth: 1,
+            padding: 10,
+            displayColors: false,
+            callbacks: {
+              label: function(context) {
+                return "Rs. " + context.raw.toLocaleString();
+              }
+            }
+          }
         },
-        grid: {
-          color: "rgba(255,255,255,0.05)"
-        }
-      },
-
-      y: {
-        beginAtZero: true,
-        ticks: {
-          color: "#ffffff"
-        },
-        grid: {
-          color: "rgba(255,255,255,0.08)"
+        scales: {
+          x: {
+            ticks: { color: "#6c7a89", font: { size: 11 } },
+            grid: { display: false }
+          },
+          y: {
+            beginAtZero: true,
+            ticks: {
+              color: "#6c7a89",
+              font: { size: 11 },
+              callback: function(value) {
+                return value >= 1000 ? (value / 1000) + 'K' : value;
+              }
+            },
+            grid: {
+              color: "rgba(255, 255, 255, 0.05)",
+              drawBorder: false
+            }
+          }
         }
       }
-    }
-  }
-});
+    });
   }
 }
 
 // ================= LIVE CHATS =================
 function listenChats(email) {
-
   const box = document.getElementById("chatSection");
   const msgCount = document.getElementById("msgCount");
 
   onSnapshot(collection(db, "chats"), (snapshot) => {
-
     let unread = 0;
     let chats = [];
 
     snapshot.forEach((docSnap) => {
-
       const chat = docSnap.data();
 
-      if (
-        (chat.sellerEmail || "")
-          .toLowerCase()
-          .trim() !== email
-      ) return;
+      if ((chat.sellerEmail || "").toLowerCase().trim() !== email) return;
 
       chats.push({
         id: docSnap.id,
@@ -378,9 +344,7 @@ function listenChats(email) {
     });
 
     chats.sort(
-      (a, b) =>
-      (b.updatedAt?.seconds || 0) -
-      (a.updatedAt?.seconds || 0)
+      (a, b) => (b.updatedAt?.seconds || 0) - (a.updatedAt?.seconds || 0)
     );
 
     if (msgCount) {
@@ -391,59 +355,76 @@ function listenChats(email) {
 
     box.innerHTML = "";
 
-    chats.forEach(chat => {
-
+    chats.forEach((chat) => {
       box.innerHTML += `
-<div class="chat-card">
-
-  <div class="chat-top">
-
-    <h3>
-      👤 ${chat.buyerName || chat.buyerEmail || "Customer"}
-    </h3>
-
-    ${
-      Number(chat.unreadSeller || 0) > 0
-      ? `<span class="red-dot"></span>`
-      : ``
-    }
-
-  </div>
-
-  <p class="last-msg">
-    💬 ${chat.lastMessage || "No messages"}
-  </p>
-
-  <small>
-    ${
-      chat.updatedAt
-      ? new Date(chat.updatedAt.seconds * 1000).toLocaleString()
-      : ""
-    }
-  </small>
-
-  <br><br>
-
-  <button onclick="openChat('${chat.id}')">
-    Open Chat
-  </button>
-
-</div>
-`;
+        <div class="chat-card">
+          <img src="${chat.productImage}" class="chat-product">
+          <h3>${chat.productName}</h3>
+          <p>👤 ${chat.buyerName}</p>
+          <p>📧 ${chat.buyerEmail}</p>
+          <p>💰 Rs ${chat.price}</p>
+          <p>💬 ${chat.lastMessage || "No messages yet"}</p>
+          <button onclick="openChat('${chat.id}')">Open Chat</button>
+        </div>
+      `;
     });
-
   });
-
 }
 
-// ================= OPEN CHAT =================
+// ================= UTILITIES & EVENT LISTENERS =================
 window.openChat = (id) => {
   localStorage.setItem("chatId", id);
   window.location.href = "chat.html";
 };
-window.toggleProfileMenu = function () {
-  const menu = document.getElementById("profileMenu");
-  if (!menu) return;
 
-  menu.classList.toggle("show");
+window.toggleProfileMenu = function () {
+  const menu = document.getElementById("profileMenu") || document.getElementById("profileDropdown");
+  if (menu) {
+    menu.classList.toggle("show");
+    menu.classList.toggle("active");
+  }
 };
+
+window.toggleTheme = function () {
+  const body = document.body;
+  const icon = document.getElementById("themeIcon") || document.getElementById("themeToggle");
+
+  body.classList.toggle("dark");
+
+  if (body.classList.contains("dark")) {
+    if (icon) icon.innerHTML = "☀️";
+    localStorage.setItem("theme", "dark");
+  } else {
+    if (icon) icon.innerHTML = "🌙";
+    localStorage.setItem("theme", "light");
+  }
+};
+
+// DOM Load Handlers
+window.addEventListener("DOMContentLoaded", () => {
+  // Theme initialization
+  const savedTheme = localStorage.getItem("theme");
+  const icon = document.getElementById("themeIcon") || document.getElementById("themeToggle");
+
+  if (savedTheme === "dark") {
+    document.body.classList.add("dark");
+    if (icon) icon.innerHTML = "☀️";
+  } else {
+    if (icon) icon.innerHTML = "🌙";
+  }
+
+  // Profile Menu click Handler
+  const userProfile = document.getElementById("userProfile");
+  const profileMenu = document.getElementById("profileMenu");
+
+  if (userProfile && profileMenu) {
+    userProfile.addEventListener("click", (e) => {
+      e.stopPropagation();
+      profileMenu.classList.toggle("show");
+    });
+
+    document.addEventListener("click", () => {
+      profileMenu.classList.remove("show");
+    });
+  }
+});

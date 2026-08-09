@@ -20,6 +20,10 @@ import {
   setDoc,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
+import {
+  getDatabase
+} from "https://www.gstatic.com/firebasejs/12.11.0/firebase-database.js";
+import {setupPresence} from "./presence.js";
 
 // ================= FIREBASE CONFIG =================
 const firebaseConfig = {
@@ -38,9 +42,29 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 const provider = new GoogleAuthProvider();
 const messaging = getMessaging(app);
+const realtimeDB = getDatabase(app);
+
 
 window.auth = auth;
+// ================= USER ONLINE STATUS =================
 
+async function updateUserStatus(user,status){
+
+ await setDoc(
+  doc(db,"users",user.uid),
+  {
+    email:user.email,
+    name:user.displayName || "User",
+    photo:user.photoURL || "",
+    online:status,
+    lastSeen:serverTimestamp()
+  },
+  {
+    merge:true
+  }
+ );
+
+}
 let allProducts = [];
 
 // ================= CART =================
@@ -151,31 +175,66 @@ window.goCheckoutPage = () => {
 
 // ================= CONTACT SELLER (non-digital → chat.html) =================
 window.contactSeller = async (sellerEmail, productId) => {
+showLoading();
   if (!auth.currentUser) {
     alert("Please login first");
     return;
   }
 
-  const buyerEmail = auth.currentUser.email;
-  const chatId = `${productId}_${buyerEmail}_${sellerEmail}`;
+  const buyer = auth.currentUser;
 
+  // Product එක හොයනවා
+  const product = allProducts.find(p => p.id === productId);
+
+  if (!product) {
+    alert("Product not found");
+    return;
+  }
+
+  const buyerEmail = buyer.email;
+  const chatId = `${productId}_${buyerEmail}_${sellerEmail}`;
+console.log(product);
   await setDoc(
     doc(db, "chats", chatId),
     {
-      buyerEmail,
-      sellerEmail,
-      productId,
+
+      // Buyer
+      buyerEmail: buyer.email,
+      buyerName: buyer.displayName || "",
+      buyerPhoto: buyer.photoURL || "",
+
+      // Seller
+      sellerEmail: sellerEmail,
+      sellerName: product.storeName || product.sellerName || "",
+      sellerPhoto: product.storeLogo || product.sellerPhoto || "",
+      sellerId: product.sellerId || "",
+
+      // Product
+      productId: product.id,
+      productName: product.brand,
+      productImage: product.image,
+      price: Number(product.price),
+
+      // Chat
       lastMessage: "",
+      unreadBuyer: 0,
+      unreadSeller: 0,
+      status: "active",
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp()
+
     },
     { merge: true }
   );
 
   localStorage.setItem("chatId", chatId);
 
-  // ✅ NON DIGITAL → chat page
-  window.location.href = "chat.html";
+setTimeout(()=>{
+
+    window.location.href="chat.html";
+
+},1200);
+
 };
 // ================= RENDER PRODUCTS =================
 function renderProducts(list) {
@@ -187,9 +246,10 @@ function renderProducts(list) {
   list.forEach((p) => {
     let actionButton = "";
 
-   if (p.category === "digital-art") {
+if (p.category === "digital-art") {
+
   actionButton = `
-    <button onclick='event.stopPropagation(); addToCart(
+    <button class="cart-btn" onclick='event.stopPropagation(); addToCart(
       ${JSON.stringify(p.brand)},
       ${Number(p.price)},
       ${JSON.stringify(p.email || "")},
@@ -201,15 +261,18 @@ function renderProducts(list) {
       🛒 Add to Cart
     </button>
   `;
+
 } else {
+
   actionButton = `
-    <button onclick='event.stopPropagation(); contactSeller(
-      ${JSON.stringify(p.email || "")},
-      ${JSON.stringify(p.id)}
-    )'>
-      💬 Contact Seller
-    </button>
-  `;
+<button class="seller-btn" onclick='event.stopPropagation(); contactSeller(
+  ${JSON.stringify(p.email || "")},
+  ${JSON.stringify(p.id)}
+)'>
+  💬 Contact Seller
+</button>
+`;
+
 }
     productsGrid.innerHTML += `
       <div class="product-card glass"
@@ -271,24 +334,13 @@ async function loadProducts() {
 }
 
 loadProducts();
+window.goOrders = () => {
+    window.location.href = "orders-buyer.html";
+};
 
 // ================= AUTH STATE (single listener) =================
-onAuthStateChanged(auth, (user) => {
-  const loginBtn = document.getElementById("googleLoginBtn");
-  const profileBtn = document.getElementById("userProfileBtn");
-  const photoSmall = document.getElementById("userPhotoSmall");
-  const profileName = document.getElementById("profileName");
+// ================= AUTH STATE =================
 
-  if (user) {
-    if (loginBtn) loginBtn.style.display = "none";
-    if (profileBtn) profileBtn.style.display = "flex";
-    if (photoSmall) photoSmall.src = user.photoURL || "https://www.gravatar.com/avatar/?d=mp&s=200";
-    if (profileName) profileName.innerText = user.displayName || "User";
-  } else {
-    if (loginBtn) loginBtn.style.display = "block";
-    if (profileBtn) profileBtn.style.display = "none";
-  }
-});
 
 // ================= LOGIN =================
 window.googleLogin = () => {
@@ -302,13 +354,26 @@ window.googleLogin = () => {
 };
 
 // ================= LOGOUT =================
-window.logout = () => {
-  signOut(auth).then(() => {
-    localStorage.removeItem("sellerEmail");
-    localStorage.removeItem("role");
-    localStorage.removeItem("cart");
-    location.reload();
-  });
+window.logout = async () => {
+
+  const user = auth.currentUser;
+
+  if(user){
+
+    await updateUserStatus(user,false);
+
+  }
+
+
+  await signOut(auth);
+
+
+  localStorage.removeItem("sellerEmail");
+  localStorage.removeItem("role");
+  localStorage.removeItem("cart");
+
+  location.reload();
+
 };
 
 // ================= PROFILE MENU =================
@@ -434,4 +499,159 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.removeItem("openCart");
   }
 
+});
+// Disable common DevTools shortcuts
+
+document.addEventListener("copy",(e)=>{
+
+    e.preventDefault();
+
+});
+document.addEventListener("cut",(e)=>{
+
+    e.preventDefault();
+
+});
+document.addEventListener("paste",(e)=>{
+
+    e.preventDefault();
+
+});
+document.addEventListener("keyup",(e)=>{
+
+    if(e.key==="PrintScreen"){
+
+        navigator.clipboard.writeText("");
+
+        alert("Screenshot disabled");
+
+    }
+
+});
+window.addEventListener("storage",(e)=>{
+
+    if(e.key==="websiteOpen"){
+
+        alert("Multiple Tabs Detected");
+
+    }
+
+});
+
+localStorage.setItem("websiteOpen",Date.now());
+
+if(window.top !== window.self){
+
+    window.top.location = window.location;
+
+}
+let timer;
+
+function resetTimer(){
+
+    clearTimeout(timer);
+
+    timer=setTimeout(()=>{
+
+        logout();
+
+    },15*60*1000);
+
+}
+
+document.onmousemove=resetTimer;
+document.onkeydown=resetTimer;
+
+resetTimer();
+
+let loadingInterval;
+
+function showLoading(){
+
+    const overlay =
+        document.getElementById("loadingOverlay");
+
+    overlay.style.display="flex";
+
+    const dots =
+        document.getElementById("loadingDots");
+
+    let count=1;
+
+    loadingInterval=setInterval(()=>{
+
+        count++;
+
+        if(count>3) count=1;
+
+        dots.textContent=".".repeat(count);
+
+    },400);
+
+}
+
+function hideLoading(){
+
+    clearInterval(loadingInterval);
+
+    document.getElementById("loadingOverlay")
+        .style.display="none";
+}
+
+// ================= SIDEBAR FUNCTIONS =================
+window.toggleSidebar = () => {
+  const sidebar = document.getElementById("sideBar");
+  const overlay = document.getElementById("sidebarOverlay");
+  
+  if (sidebar && overlay) {
+    sidebar.classList.toggle("active");
+    overlay.classList.toggle("active");
+  }
+};
+
+window.closeSidebar = () => {
+  const sidebar = document.getElementById("sideBar");
+  const overlay = document.getElementById("sidebarOverlay");
+
+  if (sidebar && overlay) {
+    sidebar.classList.remove("active");
+    overlay.classList.remove("active");
+  }
+};
+
+// ================= AUTH STATE UPDATE =================
+onAuthStateChanged(auth, async (user) => {
+  const userProfile = document.getElementById("userProfile");
+  const profilePhoto = document.getElementById("profilePhoto");
+  const profileName = document.getElementById("profileName");
+  const loginBtn = document.getElementById("loginBtn");
+
+  // Sidebar Elements
+  const sidebarProfilePhoto = document.getElementById("sidebarProfilePhoto");
+  const sidebarUserName = document.getElementById("sidebarUserName");
+  const sidebarUserEmail = document.getElementById("sidebarUserEmail");
+
+  if (user) {
+    // Navbar Profile Update
+    if (loginBtn) loginBtn.parentElement.style.display = "none";
+    if (profilePhoto) profilePhoto.src = user.photoURL || "assets/default-profile.png";
+    if (profileName) profileName.textContent = user.displayName || "User";
+    if (userProfile) userProfile.style.display = "flex";
+
+    // Sidebar Profile Sync
+    if (sidebarProfilePhoto) sidebarProfilePhoto.src = user.photoURL || "assets/default-profile.png";
+    if (sidebarUserName) sidebarUserName.textContent = user.displayName || "User";
+    if (sidebarUserEmail) sidebarUserEmail.textContent = user.email || "";
+
+    localStorage.setItem("sellerEmail", user.email);
+    await updateUserStatus(user, true);
+  } else {
+    // Logged Out State
+    if (loginBtn) loginBtn.parentElement.style.display = "list-item";
+    if (userProfile) userProfile.style.display = "none";
+
+    if (sidebarProfilePhoto) sidebarProfilePhoto.src = "assets/default-profile.png";
+    if (sidebarUserName) sidebarUserName.textContent = "Guest";
+    if (sidebarUserEmail) sidebarUserEmail.textContent = "Not logged in";
+  }
 });

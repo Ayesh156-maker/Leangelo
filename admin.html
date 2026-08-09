@@ -279,13 +279,13 @@ signInWithPopup(auth, provider)
 
       if (!user) {
         alert("Login required");
-        location.href = "Main.html";
+        location.href = "landing.html";
         return;
       }
 
       if (user.email !== ADMIN_EMAIL) {
         alert("Access denied");
-        location.href = "Main.html";
+        location.href = "landing.html";
         return;
       }
 

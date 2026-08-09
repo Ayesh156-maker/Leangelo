@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Become an Artist | LeanGelo</title>
+<link rel="stylesheet" href="artist.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Become a LeanGelo Artist</h1>
+
+<p>Join our luxury marketplace and sell your artwork worldwide.</p>
+
+<form id="artistForm">
+
+<h2>Personal Information</h2>
+
+<label>Full Name *</label>
+<input type="text" id="name" placeholder="John Smith" required>
+
+<label>Email *</label>
+<input type="email" id="email" placeholder="john@email.com" required>
+
+<label>Phone *</label>
+<input type="tel" id="phone" placeholder="+94 77 123 4567" required>
+
+<label>Country *</label>
+<select id="country" required>
+<option value="">Select Country</option>
+<option>Sri Lanka</option>
+<option>India</option>
+<option>United States</option>
+<option>United Kingdom</option>
+<option>Canada</option>
+<option>Australia</option>
+<option>Germany</option>
+<option>France</option>
+<option>Italy</option>
+<option>Japan</option>
+<option>China</option>
+<option>South Korea</option>
+<option>Singapore</option>
+<option>United Arab Emirates</option>
+<option>Other</option>
+</select>
+
+<label>City *</label>
+<input type="text" id="city" placeholder="Colombo" required>
+
+
+<h2>Profile</h2>
+
+<label>Profile Photo *</label>
+<input type="file" id="profilePhoto" accept="image/*" required>
+
+<label>Bio *</label>
+<textarea id="bio" rows="5" placeholder="Tell us about yourself..." required></textarea>
+
+
+<h2>Art Information</h2>
+
+<label id="categoryLabel">Art Categories * (0/5)</label>
+
+<div id="categoryBox">
+
+<div id="selectedCategories"></div>
+
+<select id="category">
+
+<option value="">Select Category</option>
+<option>Digital Art</option>
+<option>Painting</option>
+<option>Photography</option>
+<option>Illustration</option>
+<option>Abstract Art</option>
+<option>3D Art</option>
+<option>Calligraphy</option>
+<option>Mixed Media</option>
+<option>Concept Art</option>
+<option>Character Design</option>
+<option>Anime Art</option>
+<option>Portrait Art</option>
+<option>Landscape Art</option>
+<option>Graphic Design</option>
+<option>Street Art</option>
+<option>Sculpture</option>
+<option>Typography</option>
+<option>Pixel Art</option>
+<option>AI Generated Art</option>
+<option>Fantasy Art</option>
+
+</select>
+
+</div>
+
+<label>Years of Experience *</label>
+<input type="number" id="experience" min="0" max="60" placeholder="5" required>
+
+
+<label>Commission Available</label>
+
+<select id="commission">
+<option>Yes</option>
+<option>No</option>
+</select>
+
+
+<h2>Portfolio Images</h2>
+
+<label>Upload Your Best Artwork</label>
+
+<input type="file" id="portfolio" accept="image/*" multiple>
+
+
+<div class="terms">
+
+<input type="checkbox" id="agree" required>
+
+<label for="agree">
+I agree to the Terms & Conditions and Privacy Policy.
+</label>
+
+</div>
+
+<br>
+
+<button type="submit" id="submitBtn">
+    <span id="btnText">Become an Artist</span>
+    <span id="loader" class="loader"></span>
+</button>
+
+</form>
+
+</div>
+
+<script type="module" src="artist.js"></script>
+
+</body>
+</html>

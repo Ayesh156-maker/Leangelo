@@ -3,122 +3,104 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LeanGelo - Live Chat</title>
-
+  <title>LeanGelo AI Style Chat</title>
   <link rel="stylesheet" href="chat.css">
 </head>
 <body>
 
-<div class="chat-container">
+  <div class="chat-app">
 
-  <!-- HEADER -->
-  <div class="chat-header">
+    <!-- FIXED NAVBAR -->
+    <header class="chat-navbar">
+      <!-- Active User / Chat Info -->
+   <div class="seller-profile" onclick="openSellerPage()">
+    <img id="chatSellerPhoto" src="https://placehold.co/100">
 
-    <!-- SELLER -->
-    <div class="seller-profile">
-      <img id="chatSellerPhoto" src="https://placehold.co/100" alt="Seller">
-      <div>
-        <h3 id="chatSellerName">Seller</h3>
-        <small>Seller</small>
-      </div>
-    </div>
+   <div>
+    <h3 id="chatSellerName">Seller</h3>
 
-    <!-- BUYER -->
-    <div class="buyer-profile">
-      <img id="chatBuyerPhoto" src="https://placehold.co/100" alt="Buyer">
-      <div>
-        <h3 id="chatBuyerName">You</h3>
-        <small>Buyer</small>
-      </div>
-    </div>
-
-    <button class="back-btn" onclick="window.history.back()">
-      ← Back
-    </button>
-
-  </div>
-
-  <!-- DELIVERY PANEL -->
-  <div id="deliveryPanel" class="delivery-panel">
-
-    <div id="deliveryStatus" class="delivery-status">
-      🟡 Project In Progress
-    </div>
-
-    <div class="delivery-actions">
-
-   
-
-      <!-- Buyer Only -->
-      <button
-        id="approveBtn"
-        class="approve-btn"
-        style="display:none;"
-      >
-        ✅ Approve Delivery
-      </button>
-
-    </div>
-
-    <div id="deliveryFileBox" class="delivery-file-box"></div>
-
-  </div>
-
-  <!-- MESSAGES -->
-  <div id="messages" class="messages"></div>
-
-  <!-- TYPING -->
-  <div id="typingIndicator" class="typing-indicator"></div>
-
-  <!-- PREVIEW BOX -->
-  <div id="previewBox"></div>
-
-  <!-- INPUT AREA -->
-  <div class="input-container">
-
-    <!-- Hidden File Input -->
-    <input
-      type="file"
-      id="fileInput"
-      hidden
-    >
-
-    <!-- Upload Button -->
-    <button id="fileBtn" class="file-btn">
-      📎
-    </button>
-
-    <!-- Message Input -->
-    <input
-      type="text"
-      id="msgInput"
-      placeholder="Type a message..."
-      autocomplete="off"
-    >
-
-    <!-- Send Button -->
-    <button id="sendBtn">
-      Send
-    </button>
-
-  </div>
+    <span id="sellerOnlineStatus" class="offline-status">
+        Offline
+    </span>
 
 </div>
 
-<script>
-document.addEventListener("DOMContentLoaded", () => {
+      <!-- Hidden elements for Buyer info reference (DOM reference issue fix) -->
+      <div style="display: none;">
+        <span id="chatBuyerName">You</span>
+        <img id="chatBuyerPhoto" src="https://placehold.co/100" alt="Buyer Avatar">
+      </div>
 
-  document.getElementById("chatSellerName").innerText =
-    localStorage.getItem("activeChatSellerName") || "Seller";
+      <button class="back-btn" onclick="history.back()">←</button>
+    </header>
 
-  document.getElementById("chatSellerPhoto").src =
-    localStorage.getItem("activeChatSellerPhoto") ||
-    "https://placehold.co/100";
+    <!-- DELIVERY SYSTEM BANNER -->
+    <div id="deliveryBanner" class="delivery-banner" style="padding: 10px; background: #f4f4f5; text-align: center; border-bottom: 1px solid #ddd;">
+      <div id="deliveryStatus" style="font-weight: bold; margin-bottom: 5px;">🟡 Project In Progress</div>
+      <div id="deliveryFileBox"></div>
+      <button id="deliverBtn" style="display:none; margin: 5px auto; padding: 6px 12px;">📦 Deliver Project</button>
+      <button id="approveBtn" style="display:none; margin: 5px auto; padding: 6px 12px; background: green; color: white; border: none; border-radius: 4px;">✅ Approve Delivery</button>
+    </div>
 
-});
-</script>
+    <!-- CHAT AREA -->
+    <main id="messages" class="messages">
+      <!-- messages load here -->
+    </main>
 
-<script type="module" src="chat.js"></script>
+
+    <!-- TYPING -->
+    <div id="typingIndicator" class="typing-indicator">
+
+    <span></span>
+    <span></span>
+    <span></span>
+
+</div>
+    <!-- FIXED INPUT -->
+     <div id="imagePreviewBox" class="image-preview-box" style="display:none;">
+
+    <img id="imagePreview" src="">
+
+    <button id="removePreview">✕</button>
+
+</div>
+    <footer class="input-area">
+      
+      <button id="fileBtn">📎</button>
+
+      <div class="input-wrapper">
+        <input 
+          id="msgInput"
+          type="text"
+          placeholder="Message LeanGelo..."
+          autocomplete="off"
+        >
+        <button id="sendBtn">➤</button>
+      </div>
+
+      <input 
+        type="file"
+        id="fileInput"
+        hidden
+      >
+    </footer>
+
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const sellerName = localStorage.getItem("activeChatSellerName") || "Seller";
+      const sellerPhoto = localStorage.getItem("activeChatSellerPhoto") || "https://placehold.co/100";
+      
+      const nameEl = document.getElementById("chatSellerName");
+      const photoEl = document.getElementById("chatSellerPhoto");
+      
+      if (nameEl) nameEl.innerText = sellerName;
+      if (photoEl) photoEl.src = sellerPhoto;
+    });
+  </script>
+
+  <script type="module" src="chat.js"></script>
 
 </body>
 </html>

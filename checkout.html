@@ -322,10 +322,11 @@ import {
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
 import {
-  getFirestore,
-  collection,
-  addDoc
-} from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
+ getFirestore,
+ collection,
+ addDoc,
+ serverTimestamp
+}from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
 
 // ================= FIREBASE =================
 const firebaseConfig = {
@@ -441,7 +442,7 @@ window.placeOrder = async () => {
   }
 
   const downloadableItems = cart.filter(
-  item => item.downloadUrl || item.image
+  item => item.downloadUrl
 );
 
   const loadingScreen = document.getElementById("loadingScreen");
@@ -462,18 +463,35 @@ window.placeOrder = async () => {
   try {
 
     const orderData = {
-      fullname: document.getElementById("fullname").value,
-      address: document.getElementById("address").value,
-      phone: document.getElementById("phone").value,
-      postal: document.getElementById("postal").value,
-      notes: document.getElementById("notes").value,
-      total: total,
-      cart: cart,
-      createdAt: new Date().toISOString(),
-      userEmail: currentUser.email,
-      userPhoto: currentUser.photoURL || "",
-      username: currentUser.displayName || currentUser.email.split("@")[0]
-    };
+
+  // Buyer information
+  buyerId: currentUser.uid,
+  buyerEmail: currentUser.email,
+  buyerName: currentUser.displayName || currentUser.email.split("@")[0],
+  buyerPhoto: currentUser.photoURL || "",
+
+
+  // Delivery information
+  fullname: document.getElementById("fullname").value,
+  address: document.getElementById("address").value,
+  phone: document.getElementById("phone").value,
+  postal: document.getElementById("postal").value,
+  notes: document.getElementById("notes").value,
+
+
+  // Order data
+  cart: cart,
+  total: total,
+
+
+  // Status system
+  status:"pending",
+
+  deliveryDays:7,
+
+  createdAt:serverTimestamp()
+
+};
 console.log(JSON.stringify(orderData.cart, null, 2));
     await addDoc(collection(db, "orders"), orderData);
 
@@ -491,7 +509,7 @@ console.log(JSON.stringify(orderData.cart, null, 2));
   alert("Order Placed Successfully 💎");
 
   localStorage.removeItem("cart");
-  window.location.href = "Main.html";
+  window.location.href = "landing.html";
 
 }, 700);
 

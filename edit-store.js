@@ -57,7 +57,7 @@ onAuthStateChanged(auth, async (user) => {
 
   if (!user) {
     alert("Please login first");
-    window.location.href = "index.html";
+    window.location.href = "landing.html";
     return;
   }
 
@@ -117,8 +117,11 @@ async function saveStore() {
     const storeName = document.getElementById("storeName").value;
     const description = document.getElementById("storeDescription").value;
 
-    const logoFile = document.getElementById("logoFile").files[0];
-    const bannerFile = document.getElementById("bannerFile").files[0];
+    const logoInputFile = document.getElementById("logoFile");
+const bannerInputFile = document.getElementById("bannerFile");
+
+const logoFile = logoInputFile ? logoInputFile.files[0] : null;
+const bannerFile = bannerInputFile ? bannerInputFile.files[0] : null;
 
     let logoUrl = "";
     let bannerUrl = "";

@@ -413,3 +413,649 @@ body{
     width:100%;
   }
 }
+.product-left{
+  background:#111827;
+  border-radius:20px;
+  padding:20px;
+
+  position:relative;
+  overflow:hidden;
+}
+
+/* LeanGelo Logo Watermark */
+.product-left::after{
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  background-image:url("https://res.cloudinary.com/dxpizcvi5/image/upload/v1778826589/ChatGPT_Image_Apr_28_2026_05_39_55_PM_eucvov.png");
+
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:180px;
+
+  opacity:0.15;
+
+  pointer-events:none;
+  z-index:5;
+}
+.product-left::after{
+  content:"";
+
+  position:absolute;
+  top:50%;
+  left:50%;
+
+  width:180px;
+  height:180px;
+
+  transform:translate(-50%,-50%);
+
+  background-image:url("https://res.cloudinary.com/dxpizcvi5/image/upload/v1778826589/ChatGPT_Image_Apr_28_2026_05_39_55_PM_eucvov.png");
+  background-repeat:no-repeat;
+  background-size:contain;
+  background-position:center;
+
+  opacity:0.45;
+  pointer-events:none;
+  z-index:5;
+}
+.product-left{
+  position:relative;
+}
+
+.product-left::after{
+  content:"";
+  position:absolute;
+
+  left:50%;
+  top:50%;
+
+  transform:translate(-50%,-50%);
+
+  width:220px;
+  height:220px;
+
+  background:url("https://res.cloudinary.com/dxpizcvi5/image/upload/v1778826589/ChatGPT_Image_Apr_28_2026_05_39_55_PM_eucvov.png")
+             center/contain no-repeat;
+
+  opacity:.4;
+  z-index:10;
+  pointer-events:none;
+}
+/* =====================================
+   LEANGELO PRODUCT LUXURY ANIMATIONS
+===================================== */
+
+:root{
+    --gold:#d4af37;
+    --gold-light:#ffe58a;
+    --black:#050505;
+}
+
+
+/* PRODUCT PAGE INTRO */
+
+.product-page{
+    animation:pageEnter .8s ease;
+}
+
+
+@keyframes pageEnter{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+
+/* GLASS PREMIUM */
+
+.glass{
+
+    background:
+    linear-gradient(
+        145deg,
+        rgba(255,255,255,.08),
+        rgba(255,255,255,.02)
+    );
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(212,175,55,.15);
+
+    box-shadow:
+    0 20px 60px rgba(0,0,0,.6);
+
+    transition:.4s;
+}
+
+
+.glass:hover{
+
+    border-color:rgba(212,175,55,.5);
+
+    transform:translateY(-5px);
+
+}
+
+
+/* PRODUCT IMAGE */
+
+.product-img{
+
+    transition:.6s ease;
+
+}
+
+
+.product-left:hover .product-img{
+
+    transform:scale(1.05);
+
+}
+
+
+/* TITLE GOLD EFFECT */
+
+#productTitle{
+
+    color:white;
+
+    animation:titleReveal 1s ease;
+
+}
+
+
+@keyframes titleReveal{
+
+    from{
+        opacity:0;
+        letter-spacing:15px;
+    }
+
+    to{
+        opacity:1;
+        letter-spacing:normal;
+    }
+
+}
+
+
+/* PRICE */
+
+.price{
+
+    color:var(--gold);
+
+    text-shadow:
+    0 0 10px rgba(212,175,55,.5);
+
+    animation:goldPulse 2s infinite;
+
+}
+
+
+@keyframes goldPulse{
+
+    50%{
+        text-shadow:
+        0 0 25px rgba(212,175,55,.9);
+    }
+
+}
+
+
+
+/* CART ICON PREMIUM */
+
+.cart-icon{
+
+    background:
+    linear-gradient(
+        135deg,
+        #d4af37,
+        #ffe58a
+    ) !important;
+
+    color:#000 !important;
+
+    box-shadow:
+    0 0 25px rgba(212,175,55,.5);
+
+}
+
+
+.cart-icon:hover{
+
+    transform:
+    translateY(-5px)
+    rotate(5deg)
+    scale(1.1);
+
+}
+
+
+
+/* CART POPUP ANIMATION */
+
+.cart-popup{
+
+    border-left:
+    1px solid rgba(212,175,55,.3);
+
+}
+
+
+.cart-popup.active{
+
+    animation:
+    cartOpen .35s ease;
+
+}
+
+
+@keyframes cartOpen{
+
+    from{
+
+        opacity:0;
+        transform:translateX(100px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateX(0);
+
+    }
+
+}
+
+
+/* BUTTONS */
+
+.add-cart-btn,
+.buy-now-btn,
+.checkout-btn,
+#submitReview{
+
+
+    position:relative;
+
+    overflow:hidden;
+
+    transition:.35s;
+
+}
+
+
+
+.add-cart-btn:hover,
+.buy-now-btn:hover,
+.checkout-btn:hover,
+#submitReview:hover{
+
+
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 10px 30px rgba(212,175,55,.4);
+
+}
+
+
+
+/* GOLD LIGHT SWEEP */
+
+.add-cart-btn::before,
+.buy-now-btn::before{
+
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:-120%;
+
+    width:80%;
+    height:100%;
+
+    background:
+    linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,.6),
+    transparent
+    );
+
+    transition:.6s;
+
+}
+
+
+.add-cart-btn:hover::before,
+.buy-now-btn:hover::before{
+
+    left:120%;
+
+}
+
+
+
+/* SELLER CARD */
+
+.seller-box{
+
+    border:
+    1px solid rgba(212,175,55,.15);
+
+}
+
+
+.seller-box:hover{
+
+    border-color:var(--gold);
+
+    box-shadow:
+    0 0 25px rgba(212,175,55,.25);
+
+}
+
+
+
+/* REVIEW CARD */
+
+.reviews-section{
+
+    animation:fadeUp 1s ease;
+
+}
+
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+/* STOCK */
+
+.stock{
+
+    animation:
+    stockGlow 2s infinite;
+
+}
+
+
+@keyframes stockGlow{
+
+    50%{
+
+        transform:scale(1.03);
+
+    }
+
+}
+
+
+/* MOBILE SMOOTH */
+
+@media(max-width:768px){
+
+.product-page{
+
+    animation:none;
+
+}
+
+.cart-popup{
+
+    width:100%;
+
+}
+
+}
+/* GOLD LUXURY BASE */
+
+body{
+    background:#050505;
+    color:white;
+}
+
+
+/* PRODUCT BOX GOLD EDGE */
+
+.product-left,
+.product-right{
+
+    border:1px solid rgba(212,175,55,.35);
+
+}
+
+
+/* MAIN BUTTONS */
+
+.add-cart-btn{
+
+    background:linear-gradient(
+        135deg,
+        #d4af37,
+        #ffe58a
+    );
+
+    color:#000;
+    font-weight:800;
+
+}
+
+
+.buy-now-btn{
+
+    background:#050505;
+
+    color:#d4af37;
+
+    border:1px solid #d4af37;
+
+}
+
+
+/* VERIFIED BADGE */
+
+.verified{
+
+    color:#d4af37;
+
+    font-weight:bold;
+
+}
+
+
+/* RATING */
+
+.rating{
+
+    color:#ffe58a;
+
+}
+
+
+/* REVIEW BUTTON */
+
+#submitReview{
+
+    background:#d4af37;
+
+    color:#000;
+
+    font-weight:bold;
+
+}
+
+
+/* GOLD GLOW */
+
+.product-right:hover,
+.product-left:hover{
+
+    box-shadow:
+    0 0 40px rgba(212,175,55,.25);
+
+}
+/* PROFILE AREA */
+
+
+.profile-area{
+
+display:flex;
+
+align-items:center;
+
+}
+
+
+
+.profile-box{
+
+display:flex;
+
+align-items:center;
+
+gap:12px;
+
+background:rgba(255,255,255,0.06);
+
+padding:8px 15px;
+
+border-radius:20px;
+
+}
+
+
+
+.profile-photo{
+
+width:50px;
+
+height:50px;
+
+border-radius:50%;
+
+object-fit:cover;
+
+border:2px solid white;
+
+}
+
+
+
+.profile-details h3{
+
+margin:0;
+
+font-size:15px;
+
+}
+
+
+
+.profile-details p{
+
+margin:3px 0 0;
+
+font-size:12px;
+
+color:#aaa;
+
+}
+
+
+
+
+
+.logout-btn{
+
+padding:8px 15px;
+
+border:none;
+
+border-radius:20px;
+
+cursor:pointer;
+
+}
+
+
+
+
+
+.loginBtn{
+
+padding:10px 25px;
+
+border-radius:25px;
+
+border:none;
+
+cursor:pointer;
+
+}
+
+
+
+
+
+.topbar{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:20px;
+
+}
+
+
+
+.topbar h1{
+
+margin:0;
+
+}
+
+
+
+.topbar p{
+
+color:#aaa;
+
+margin-top:5px;
+
+}
